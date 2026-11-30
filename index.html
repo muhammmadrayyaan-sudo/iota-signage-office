@@ -229,6 +229,19 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .ntag{font-style:normal;font-size:.55em;background:#B3121F;color:#fff;border-radius:.4em;padding:.05em .4em;margin-left:.4em;vertical-align:.25em}
 .nempty{grid-column:1/-1;text-align:center;padding:4vh 1vw;font:700 calc(2.6vh*var(--fit,1)) var(--display);color:#999}
 
+.byeScene{position:relative;height:100%;min-height:50vh;border-radius:1.6vh;overflow:hidden;background:linear-gradient(180deg,#0B1030 0%,#1B1F4F 55%,#3A1D3F 100%);display:flex;align-items:center;justify-content:center}
+.bStars{position:absolute;inset:0}.bStars i{position:absolute;width:.5vh;height:.5vh;border-radius:50%;background:#fff;box-shadow:0 0 .8vh #fff;animation:bTw 3s ease-in-out infinite}
+@keyframes bTw{0%,100%{opacity:.2}50%{opacity:1}}
+.bMoon{position:absolute;top:8%;right:12%;width:13vh;height:13vh;border-radius:50%;box-shadow:2.6vh 1.6vh 0 0 #FFE9A8;filter:drop-shadow(0 0 2vh rgba(255,233,168,.6));animation:bFl 6s ease-in-out infinite}
+@keyframes bFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4vh)}}
+.bText{position:relative;text-align:center;color:#fff;padding:0 4vw;margin-bottom:10vh}
+.b1{font:800 7vh/1.1 var(--display);letter-spacing:.01em;text-shadow:0 .4vh 2vh rgba(0,0,0,.4)}
+.b2{margin-top:2.4vh;font:600 3.4vh var(--body,inherit);color:#E8D9FF;animation:bGl 4s ease-in-out infinite}
+@keyframes bGl{0%,100%{opacity:.75}50%{opacity:1}}
+.bRoad{position:absolute;left:0;right:0;bottom:0;height:12vh;background:#14142a;border-top:.4vh solid #2b2b55}
+.bLine{position:absolute;left:0;right:0;top:50%;height:.6vh;background:repeating-linear-gradient(90deg,#FFE27A 0 4vw,transparent 4vw 8vw);opacity:.6}
+.bCar{position:absolute;bottom:3.2vh;width:16vh;height:auto;left:-20vh;animation:bDr 12s linear infinite}
+@keyframes bDr{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 40vh))}}
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -1131,6 +1144,18 @@ function cardHtml(r, slotTime, nowM, rgOver) {
 
 /* NOW view (30 Nov): time first. Left = what is running right now, right = what comes next.
    Inside each, classes are grouped by their group (XII Boys, XI Girls ...) in the group colour. */
+
+/* End-of-day screen: night sky, crescent moon, twinkling stars, a car driving home. Built once, so the
+   minute refresh does not restart the animation. */
+function showBye(box) {
+  box.classList.remove('board', 'nowv');
+  if (box.querySelector('.byeScene')) return;
+  let st = ''; for (let i = 0; i < 38; i++) { const x = (i * 37 % 100), y = (i * 53 % 62), d = (i % 7) * 0.45, z = 0.6 + (i % 3) * 0.35;
+    st += `<i style="left:${x}%;top:${y}%;animation-delay:${d}s;transform:scale(${z})"></i>`; }
+  box.innerHTML = `<div class="byeScene"><div class="bStars">${st}</div><div class="bMoon"></div>
+    <div class="bText"><div class="b1">Classes are over for today</div><div class="b2">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div>
+    <div class="bRoad"><div class="bLine"></div><svg class="bCar" viewBox="0 0 120 50"><path d="M10 34 L18 20 Q22 14 32 14 L72 14 Q82 14 88 20 L100 30 L110 32 Q116 33 116 39 L116 42 L6 42 L6 38 Q6 34 10 34Z" fill="#C8102E"/><path d="M26 20 L34 17 L52 17 L52 29 L22 29Z M58 17 L74 17 Q80 17 84 22 L88 29 L58 29Z" fill="#cfe3ff" opacity=".9"/><circle cx="30" cy="42" r="8" fill="#222"/><circle cx="30" cy="42" r="3.5" fill="#bbb"/><circle cx="92" cy="42" r="8" fill="#222"/><circle cx="92" cy="42" r="3.5" fill="#bbb"/><rect x="108" y="33" width="7" height="4" rx="1.5" fill="#FFE27A"/></svg></div></div>`;
+}
 function renderNow(box, vis0, nowM) {
   box.classList.remove('board'); box.classList.add('nowv');
   const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
@@ -1172,7 +1197,7 @@ function renderNow(box, vis0, nowM) {
     if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
     gs.forEach(g => { h += `<div class="ng" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh">${esc(g.inf.label)}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
     return h + '</div></section>'; };
-  if (!now.length && !next.length) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home.</div></div>'; return; }
+  if (!now.length && !next.length) { showBye(box); return; }
   box.innerHTML = `<div class="nowwrap">${panel('NOW', now, true)}${panel('NEXT', next, false)}</div>`;
   let fit = 1.5; const over = () => [].some.call(box.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) || [].some.call(box.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 2);
   box.style.setProperty('--fit', fit.toFixed(2));
@@ -1187,7 +1212,7 @@ function renderBoard(box, vis0, nowM) {
     if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
     const S0 = secs.get(k).slots; let sl = S0.find(x => x.it === it); if (!sl) S0.push(sl = { it, rs: [] }); sl.rs.push(r); })));
   box.classList.add('board');
-  if (!secs.size) { box.innerHTML = '<div class="brd"><div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div></div>'; return; }
+  if (!secs.size) { showBye(box); return; }
   const list = [...secs.keys()].sort((a, b) => { const ga = GR[secs.get(a).inf.cls] ?? 9, gb = GR[secs.get(b).inf.cls] ?? 9; return ga - gb || a.localeCompare(b, 'en', { numeric: true }); });
   const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
   const ends = t => String(t || '').split(/\s*[-–—]\s*/);
@@ -1244,7 +1269,7 @@ function renderStrip(box, vis0, nowM) {
     const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
     if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
     const S0 = secs.get(k).slots; let sl = S0.find(x => x.it === it); if (!sl) S0.push(sl = { it, rs: [] }); sl.rs.push(r); })));
-  if (!secs.size) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div></div>'; return; }
+  if (!secs.size) { showBye(box); return; }
   const list = [...secs.keys()].sort((a, b) => { const ga = GR[secs.get(a).inf.cls] ?? 9, gb = GR[secs.get(b).inf.cls] ?? 9; return ga - gb || a.localeCompare(b, 'en', { numeric: true }); });
   const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
   const ends = t => String(t || '').split(/\s*[-–—]\s*/);
@@ -1338,7 +1363,7 @@ function renderGrid() {
   let nCls = items.slice(cut).filter(it => it.kind !== 'break').length, from = cut;
   while (from > 0 && nCls < 4) { from--; if (items[from].kind !== 'break') nCls++; }
   const vis = cut >= items.length ? [] : items.slice(from);
-  if (!vis.length) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div>'; return; }
+  if (!vis.length) { showBye(box); return; }
   if (S.layout === 'grid') { renderByClass(box, vis, nowM); return; }
   if (S.layout !== 'room') { if (IS_OFFICE_SITE && !IS_CAMPUS2) { renderNow(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
   const rowsTpl = 'auto auto ' + vis.map(it => it.kind === 'break' ? 'auto' : 'minmax(0,1fr)').join(' ');
