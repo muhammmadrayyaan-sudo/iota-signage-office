@@ -203,6 +203,32 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 @keyframes sLab{0%,70%{transform:translateX(0)}100%{transform:translateX(400%)}}
 .strip.enter .srow{animation:sIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.08s)}
 @keyframes sIn{from{opacity:0;transform:translateX(-3vw)}to{opacity:1;transform:none}}
+#grid.nowv,.nowv{overflow:hidden}
+.nowwrap{display:flex;gap:1.2vw;height:100%;min-height:0}
+.npan{display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:1.4vh;background:#fff;box-shadow:0 .4vh 1.6vh rgba(120,10,20,.10);overflow:hidden}
+.pnow{flex:55 1 0;border:.35vh solid #B3121F}.pnext{flex:45 1 0;border:.35vh solid #C9A227}
+.npan>header{display:flex;align-items:center;justify-content:space-between;padding:.7vh 1.2vw;color:#fff;font:800 calc(2.8vh*var(--fit,1)) var(--display);letter-spacing:.08em}
+.pnow>header{background:linear-gradient(90deg,#8B0A14,#C8102E)}.pnext>header{background:linear-gradient(90deg,#B8901C,#D9B441);color:#2A0A10}
+.npan>header span{font-size:.6em;letter-spacing:.03em;font-weight:700;opacity:.9}
+.pnow>header b:before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin-right:.45em;vertical-align:.08em;animation:nDot 1.4s ease-in-out infinite}
+@keyframes nDot{50%{opacity:.25}}
+.ngrid{flex:1;min-height:0;overflow:hidden;padding:.9vh .8vw;display:grid;gap:.9vh .8vw;align-content:start}
+.pnow .ngrid{grid-template-columns:minmax(0,1fr)}.pnow.two .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pnext .ngrid{grid-template-columns:minmax(0,1fr)}
+.ng{border-radius:1vh;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,#fff);border:.2vh solid color-mix(in srgb,var(--c) 45%,#fff);align-self:start}
+.ngh{background:var(--c);color:var(--on);font:800 calc(2.2vh*var(--fit,1)) var(--display);padding:.35vh .8vw;letter-spacing:.04em}
+.nr{display:grid;grid-template-columns:5.2em minmax(0,1.5fr) minmax(0,1.2fr) auto 4.6em;align-items:center;gap:.6vw;padding:.45vh .8vw;border-top:.1vh solid rgba(0,0,0,.06);font:600 calc(2.2vh*var(--fit,1)) var(--body,inherit);color:#222}
+.nr:first-of-type{border-top:0}
+.nsec{font:800 1.05em var(--display);color:#1c1416}
+.nsub{font:800 1.2em var(--display);color:#111;white-space:nowrap;overflow:hidden;display:flex;align-items:center}.ntag{flex:none}
+.nteach{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+.nroom{font:800 1em var(--display);background:var(--c);color:var(--on);border-radius:.6vh;padding:0 .45em;text-align:center;min-width:2.4em}
+.nroom:empty{background:none}.nroom.mv{background:#E07A00;color:#fff}
+.ntime{font:800 .95em var(--display);color:#8B0A14;text-align:right;line-height:1.05;display:flex;flex-direction:column;align-items:flex-end}
+.ntime small{font:700 .68em var(--body,inherit);color:#777}
+.pnext .ntime{color:#7a5a00}
+.ntag{font-style:normal;font-size:.55em;background:#B3121F;color:#fff;border-radius:.4em;padding:.05em .4em;margin-left:.4em;vertical-align:.25em}
+.nempty{grid-column:1/-1;text-align:center;padding:4vh 1vw;font:700 calc(2.6vh*var(--fit,1)) var(--display);color:#999}
+
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -1102,6 +1128,57 @@ function cardHtml(r, slotTime, nowM, rgOver) {
 /* Board view (admin office): airport-departures style. One row per class section:
    NOW (room, subject, teacher, time left + progress bar) | NEXT (start time, countdown, room) | LATER (small chips).
    Cells that change flip over like a departures board. */
+
+/* NOW view (30 Nov): time first. Left = what is running right now, right = what comes next.
+   Inside each, classes are grouped by their group (XII Boys, XI Girls ...) in the group colour. */
+function renderNow(box, vis0, nowM) {
+  box.classList.remove('board'); box.classList.add('nowv');
+  const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
+  const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
+  const GR = { XII: 0, XI: 1, X: 2, IX: 3 };
+  const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
+  const ends = t => String(t || '').split(/\s*[-–—]\s*/);
+  const secs = new Map();
+  live.forEach(it => Object.keys(it.cells).forEach(rm => it.cells[rm].forEach(r => {
+    const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
+    if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
+    const L = secs.get(k).slots; let sl = L.find(x => x.it === it); if (!sl) L.push(sl = { it, rs: [] }); sl.rs.push(r); })));
+  const now = [], next = [];
+  secs.forEach(({ inf, slots }, k) => {
+    slots.sort((a, b) => a.it.range[0] - b.it.range[0]);
+    const runs = []; slots.forEach(sl => { const p = runs[runs.length - 1];
+      if (p && sig(p.rs) === sig(sl.rs) && sl.it.range[0] - p.b.range[1] <= 45) p.b = sl.it; else runs.push({ a: sl.it, b: sl.it, rs: sl.rs }); });
+    const cur = runs.find(x => nowM >= x.a.range[0] && nowM < x.b.range[1]);
+    const nx = runs.find(x => x.a.range[0] > nowM);
+    const pack = x => ({ k, inf, rs: x.rs, a: x.a.range[0], b: x.b.range[1], tm: fmtRange(ends(x.a.time)[0] + '-' + (ends(x.b.time)[1] || '')) });
+    if (cur) now.push(pack(cur));
+    if (nx) next.push(pack(nx));
+  });
+  const mins = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : m + ' min';
+  const groups = list => { const m = new Map();
+    list.forEach(x => { if (!m.has(x.inf.key)) m.set(x.inf.key, { inf: x.inf, items: [] }); m.get(x.inf.key).items.push(x); });
+    return [...m.values()].sort((a, b) => (order.get(a.inf.key) ?? 99) - (order.get(b.inf.key) ?? 99) || (GR[a.inf.cls] ?? 9) - (GR[b.inf.cls] ?? 9))
+      .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
+  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), rm = String(r.room || '').toUpperCase(), th = teachName(r.teacher);
+    const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
+    return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
+      `<span class="nsub">${esc(subjName(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
+      `<span class="nteach">${esc(th || '')}</span>` +
+      `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
+      `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
+  const panel = (title, list, isNow) => {
+    const gs = groups(list);
+    let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${isNow ? list.length + ' class' + (list.length === 1 ? '' : 'es') + ' running' : list.length ? 'coming up' : ''}</span></header><div class="ngrid">`;
+    if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
+    gs.forEach(g => { h += `<div class="ng" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh">${esc(g.inf.label)}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
+    return h + '</div></section>'; };
+  if (!now.length && !next.length) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home.</div></div>'; return; }
+  box.innerHTML = `<div class="nowwrap">${panel('NOW', now, true)}${panel('NEXT', next, false)}</div>`;
+  let fit = 1.5; const over = () => [].some.call(box.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) || [].some.call(box.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 2);
+  box.style.setProperty('--fit', fit.toFixed(2));
+  for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); }
+  if (fit < 0.8) { const pn = box.querySelector('.pnow'); pn.classList.add('two'); const f0 = fit; fit = 1.1; box.style.setProperty('--fit', fit.toFixed(2)); for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); } if (fit < f0) { pn.classList.remove('two'); fit = f0; box.style.setProperty('--fit', fit.toFixed(2)); } }
+}
 function renderBoard(box, vis0, nowM) {
   const vis = vis0.filter(it => it.kind !== 'break' && !(it.range && nowM >= it.range[1]));
   const GR = { XII: 0, XI: 1, X: 2, IX: 3 }, secs = new Map();
@@ -1263,7 +1340,7 @@ function renderGrid() {
   const vis = cut >= items.length ? [] : items.slice(from);
   if (!vis.length) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div>'; return; }
   if (S.layout === 'grid') { renderByClass(box, vis, nowM); return; }
-  if (S.layout !== 'room') { if (IS_OFFICE_SITE && !IS_CAMPUS2) { renderBoard(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
+  if (S.layout !== 'room') { if (IS_OFFICE_SITE && !IS_CAMPUS2) { renderNow(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
   const rowsTpl = 'auto auto ' + vis.map(it => it.kind === 'break' ? 'auto' : 'minmax(0,1fr)').join(' ');
   let h = `<div class="g" style="grid-template-columns:10vw repeat(${rooms.length},minmax(0,1fr));grid-template-rows:${rowsTpl}">`;
   h += '<div class="gh gcorner" style="grid-row:1 / span 2;grid-column:1">Time</div>';
