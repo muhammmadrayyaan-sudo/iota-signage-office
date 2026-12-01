@@ -1006,7 +1006,7 @@ const PR = date => S.prayers.map(p => Object.assign({}, p, { time: ptime(p, date
 /* ================= stage rendering ================= */
 let pages = [], pageIdx = 0, pageTimer = null, imgUrl = null;
 const subjName = c => S.subjects[c] || c || '';
-const T_SHORT = { ZK: 'Sir Zaki', ZAB: 'Sir Zain A.', MZ: 'Sir Zain Y.' }; /* approved short names; everyone else is 'Sir' + first name */
+const T_SHORT = { ZK: 'Sir Zaki', ZAB: 'Sir Zain A.', MZ: 'Sir Zain Y.', HN: 'Sir Hamza' }; /* approved short names; everyone else is 'Sir' + first name */
 const teachName = c => { if (T_SHORT[c]) return T_SHORT[c]; const f = S.teachers[c]; if (!f) return c || ''; { const mt = String(f).trim().match(/^(miss|ms\.?|mrs\.?|madam)\s+(\S+)/i); if (mt) return 'Miss ' + mt[2]; } if (/^dr\b/i.test(f.trim())) { const d = f.replace(/^dr\.?\s*/i, '').split(/\s+/)[0]; return d ? 'Dr. ' + d : f; } const words = n => String(n).replace(/\./g,' ').split(/\s+/).filter(x => x && !/^(m|muhammad|mohammad|muhammed|sir|syed|sayed)$/i.test(x)); const w = words(f); if (!w.length) return f; const dup = Object.keys(S.teachers).some(k => k !== c && String(S.teachers[k]).trim() !== String(f).trim() && !/^dr\b/i.test(String(S.teachers[k]).trim()) && (words(S.teachers[k])[0] || '').toLowerCase() === w[0].toLowerCase()); return 'Sir ' + (dup && w[1] ? (/^(ul|ud|al|bin)$/i.test(w[1]) && w[2] ? w.slice(0, 3).join(' ') : w[0] + ' ' + w[1]) : w[0]); };
 
 function buildPages() {
@@ -1191,7 +1191,8 @@ function renderNow(box, vis0, nowM) {
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
   const SS = { mathematics: 'Math', maths: 'Math', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
   const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => SS[p.toLowerCase()] || p).join(' / '); };
-  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), rm = String(r.room || '').toUpperCase(), th = teachName(r.teacher);
+  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '');
+    const rm = String(r.room || '').toUpperCase().replace(/^PRAYER\s*ROOM$/, 'PR Room').replace(/^PRAYER\s*HALL$/, 'PR Hall');
     const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
     return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
       `<span class="nsub">${esc(sub(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
