@@ -1,0 +1,15 @@
+name: Deploy iwadmin
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK secret is missing"; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Deploy started"
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
