@@ -220,7 +220,7 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .nr:first-of-type{border-top:0}
 .nsec{font:800 1.05em var(--display);color:#1c1416;min-width:3.4em;white-space:nowrap}
 .nsub{font:800 1.2em var(--display);color:#111;white-space:nowrap;display:flex;align-items:center;min-width:3.2em}.ntag{flex:none}
-.nteach{white-space:nowrap;overflow:hidden;color:#444}
+.nteach{white-space:nowrap;color:#444;padding:.4vh .5vh}
 .nroom{font:800 1em var(--display);background:var(--c);color:var(--on);border-radius:.6vh;padding:0 .45em;text-align:center;min-width:2.4em}
 .nroom:empty{background:none}.nroom.mv{background:#E07A00;color:#fff}
 .ntime{font:800 .95em var(--display);color:#8B0A14;text-align:right;line-height:1.05;display:flex;flex-direction:column;align-items:flex-end}
@@ -247,6 +247,10 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .nbreak b{font:800 3.2vh var(--display)}.nbreak span{font:700 2.6vh var(--display);color:#FFE9A8}
 .npan.solo{flex:1 1 auto}
 .npan>header{font-size:2.8vh!important}
+.nteach b{display:inline-block;font:800 1em var(--display);color:#fff;background:#2A0A10;border-radius:.6vh;padding:.05em .55em;letter-spacing:.02em}
+.pnow .nteach b{background:#B3121F;animation:tPulse 1.8s ease-in-out infinite}
+@keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(179,18,31,.0);filter:brightness(1)}50%{box-shadow:0 0 0 .5vh rgba(179,18,31,.28);filter:brightness(1.18)}}
+.pnext .nteach b{background:#5a4300}
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -757,6 +761,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
+const BUILD = '20261201-201327';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1191,12 +1196,12 @@ function renderNow(box, vis0, nowM) {
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
   const SS = { mathematics: 'Math', maths: 'Math', math: 'Math', phys: 'Phys', chem: 'Chem', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
   const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => (SS[p.toLowerCase()] || p).toUpperCase()).join(' / '); };
-  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '');
+  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '').replace(/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s+/i, '');
     const rm = String(r.room || '').toUpperCase().replace(/^PRAYER\s*ROOM$/, 'PR Room').replace(/^PRAYER\s*HALL$/, 'PR Hall');
     const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
     return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
       `<span class="nsub">${esc(sub(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
-      `<span class="nteach">${esc(th || '')}</span>` +
+      `<span class="nteach">${th ? '<b>' + esc(th) + '</b>' : ''}</span>` +
       `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
       `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
   const panel = (title, list, isNow) => {
@@ -2426,9 +2431,9 @@ else {
   ['keydown', 'click', 'pointerdown'].forEach(ev => addEventListener(ev, () => { if (!document.body.classList.contains('started')) startTV(); else if (!document.fullscreenElement) goFull(); }));
   const syncAll = async () => { await pull(); await pullStair(); };
   goFull(); syncAll().then(prefetchAudio); setInterval(syncAll, 90000);
-  let verSig = null;
-  const checkVersion = async () => { try { let r = await fetch(location.pathname + '?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' }); if (!r.ok) return; const sig = (r.headers.get('etag') || r.headers.get('last-modified') || '') + '|' + (r.headers.get('content-length') || ''); if (verSig === null) verSig = sig; else if (sig !== verSig && !busy && !ann && !interRunning) location.reload(); } catch (e) {} };
-  checkVersion(); setInterval(checkVersion, 300000);
+  /* Auto-refresh: every 2 minutes read the live page's BUILD stamp; when a new version is deployed, reload (not during azan/announcements). */
+  const checkVersion = async () => { try { const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const m = (await r.text()).match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD) return; if (busy || ann || interRunning) return; if ('serviceWorker' in navigator) { const rg = await navigator.serviceWorker.getRegistration(); if (rg) await rg.update().catch(() => {}); } location.reload(); } catch (e) {} };
+  setTimeout(checkVersion, 30000); setInterval(checkVersion, 120000);
 }
 renderLogo(); renderImage(); requestWake();
 
