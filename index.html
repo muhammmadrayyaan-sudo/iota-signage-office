@@ -207,20 +207,20 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .nowwrap{display:flex;gap:1.2vw;height:100%;min-height:0}
 .npan{display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:1.4vh;background:#fff;box-shadow:0 .4vh 1.6vh rgba(120,10,20,.10);overflow:hidden}
 .pnow{flex:55 1 0;border:.35vh solid #B3121F}.pnext{flex:45 1 0;border:.35vh solid #C9A227}
-.npan>header{display:flex;align-items:center;justify-content:space-between;padding:.7vh 1.2vw;color:#fff;font:800 calc(2.8vh*var(--fit,1)) var(--display);letter-spacing:.08em}
+.npan{--fit:1}.npan>header{display:flex;align-items:center;justify-content:space-between;padding:.7vh 1.2vw;color:#fff;font:800 calc(2.8vh*var(--fit,1)) var(--display);letter-spacing:.08em}
 .pnow>header{background:linear-gradient(90deg,#8B0A14,#C8102E)}.pnext>header{background:linear-gradient(90deg,#B8901C,#D9B441);color:#2A0A10}
 .npan>header span{font-size:.6em;letter-spacing:.03em;font-weight:700;opacity:.9}
 .pnow>header b:before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin-right:.45em;vertical-align:.08em;animation:nDot 1.4s ease-in-out infinite}
 @keyframes nDot{50%{opacity:.25}}
-.ngrid{flex:1;min-height:0;overflow:hidden;padding:.9vh .8vw;display:grid;gap:.9vh .8vw;align-content:start}
-.pnow .ngrid{grid-template-columns:minmax(0,1fr)}.pnow.two .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pnext .ngrid{grid-template-columns:minmax(0,1fr)}
+.ngrid{flex:1;min-height:0;overflow:hidden;padding:.9vh .8vw;display:grid;gap:.9vh .8vw;align-content:start;grid-auto-rows:max-content}
+.ngrid{grid-template-columns:minmax(0,1fr)!important}.npan.two .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnext .ngrid{grid-template-columns:minmax(0,1fr)}
 .ng{border-radius:1vh;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,#fff);border:.2vh solid color-mix(in srgb,var(--c) 45%,#fff);align-self:start}
 .ngh{background:var(--c);color:var(--on);font:800 calc(2.2vh*var(--fit,1)) var(--display);padding:.35vh .8vw;letter-spacing:.04em}
-.nr{display:grid;grid-template-columns:5.2em minmax(0,1.5fr) minmax(0,1.2fr) auto 4.6em;align-items:center;gap:.6vw;padding:.45vh .8vw;border-top:.1vh solid rgba(0,0,0,.06);font:600 calc(2.2vh*var(--fit,1)) var(--body,inherit);color:#222}
+.nr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content max-content;align-items:center;gap:.6vw;padding:.45vh .8vw;border-top:.1vh solid rgba(0,0,0,.06);font:600 calc(2.2vh*var(--fit,1)) var(--body,inherit);color:#222}
 .nr:first-of-type{border-top:0}
-.nsec{font:800 1.05em var(--display);color:#1c1416}
-.nsub{font:800 1.2em var(--display);color:#111;white-space:nowrap;overflow:hidden;display:flex;align-items:center}.ntag{flex:none}
-.nteach{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+.nsec{font:800 1.05em var(--display);color:#1c1416;min-width:3.4em;white-space:nowrap}
+.nsub{font:800 1.2em var(--display);color:#111;white-space:nowrap;display:flex;align-items:center;min-width:3.2em}.ntag{flex:none}
+.nteach{white-space:nowrap;overflow:hidden;color:#444}
 .nroom{font:800 1em var(--display);background:var(--c);color:var(--on);border-radius:.6vh;padding:0 .45em;text-align:center;min-width:2.4em}
 .nroom:empty{background:none}.nroom.mv{background:#E07A00;color:#fff}
 .ntime{font:800 .95em var(--display);color:#8B0A14;text-align:right;line-height:1.05;display:flex;flex-direction:column;align-items:flex-end}
@@ -242,6 +242,11 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .bLine{position:absolute;left:0;right:0;top:50%;height:.6vh;background:repeating-linear-gradient(90deg,#FFE27A 0 4vw,transparent 4vw 8vw);opacity:.6}
 .bCar{position:absolute;bottom:3.2vh;width:16vh;height:auto;left:-20vh;animation:bDr 12s linear infinite}
 @keyframes bDr{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 40vh))}}
+.nowwrap.col{flex-direction:column;gap:1vh}
+.nbreak{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:1.2vh 1.6vw;border-radius:1.4vh;background:linear-gradient(90deg,#8B0A14,#C8102E);color:#fff}
+.nbreak b{font:800 3.2vh var(--display)}.nbreak span{font:700 2.6vh var(--display);color:#FFE9A8}
+.npan.solo{flex:1 1 auto}
+.npan>header{font-size:2.8vh!important}
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -1184,10 +1189,12 @@ function renderNow(box, vis0, nowM) {
     list.forEach(x => { if (!m.has(x.inf.key)) m.set(x.inf.key, { inf: x.inf, items: [] }); m.get(x.inf.key).items.push(x); });
     return [...m.values()].sort((a, b) => (order.get(a.inf.key) ?? 99) - (order.get(b.inf.key) ?? 99) || (GR[a.inf.cls] ?? 9) - (GR[b.inf.cls] ?? 9))
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
+  const SS = { mathematics: 'Math', maths: 'Math', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
+  const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => SS[p.toLowerCase()] || p).join(' / '); };
   const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), rm = String(r.room || '').toUpperCase(), th = teachName(r.teacher);
     const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
     return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
-      `<span class="nsub">${esc(subjName(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
+      `<span class="nsub">${esc(sub(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
       `<span class="nteach">${esc(th || '')}</span>` +
       `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
       `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
@@ -1198,11 +1205,22 @@ function renderNow(box, vis0, nowM) {
     gs.forEach(g => { h += `<div class="ng" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh">${esc(g.inf.label)}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
     return h + '</div></section>'; };
   if (!now.length && !next.length) { showBye(box); return; }
-  box.innerHTML = `<div class="nowwrap">${panel('NOW', now, true)}${panel('NEXT', next, false)}</div>`;
-  let fit = 1.5; const over = () => [].some.call(box.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) || [].some.call(box.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 2);
-  box.style.setProperty('--fit', fit.toFixed(2));
-  for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); }
-  if (fit < 0.8) { const pn = box.querySelector('.pnow'); pn.classList.add('two'); const f0 = fit; fit = 1.1; box.style.setProperty('--fit', fit.toFixed(2)); for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); } if (fit < f0) { pn.classList.remove('two'); fit = f0; box.style.setProperty('--fit', fit.toFixed(2)); } }
+  const wN = now.length + 0.6 * groups(now).length, wX = next.length + 0.6 * groups(next).length;
+  const firstNext = next.length ? Math.min(...next.map(x => x.a)) : 0;
+  const hm = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0'); };
+  let inner;
+  if (!now.length) inner = `<div class="nbreak"><b>No class running right now</b><span>Next classes start at ${hm(firstNext)} · in ${mins(firstNext - nowM)}</span></div>` + panel('NEXT', next, false).replace('class="npan pnext"', 'class="npan pnext solo"');
+  else if (!next.length) inner = panel('NOW', now, true).replace('class="npan pnow"', 'class="npan pnow solo"');
+  else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${Math.max(0.6, Math.min(1.7, wN / wX)).toFixed(2)} 1 0"`) + panel('NEXT', next, false).replace('class="npan pnext"', 'class="npan pnext" style="flex:1 1 0"');
+  box.innerHTML = `<div class="nowwrap${!now.length ? ' col' : ''}">${inner}</div>`;
+  const clipped = p => [].some.call(p.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) ||
+    [].some.call(p.querySelectorAll('.nr > span'), c => c.scrollWidth > c.clientWidth + 1) ||
+    [].some.call(p.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 1);
+  const fitOne = p => { let f = 1.7; p.style.setProperty('--fit', f.toFixed(2)); for (let q = 0; q < 30 && f > 0.45 && clipped(p); q++) { f -= 0.05; p.style.setProperty('--fit', f.toFixed(2)); } return f; };
+  box.querySelectorAll('.npan').forEach(p => {
+    p.classList.remove('two'); const f1 = fitOne(p);
+    if (f1 < 1.0 && p.querySelectorAll('.ng').length > 1) { p.classList.add('two'); const f2 = fitOne(p); if (f2 <= f1 + 0.05) { p.classList.remove('two'); fitOne(p); } }
+  });
 }
 function renderBoard(box, vis0, nowM) {
   const vis = vis0.filter(it => it.kind !== 'break' && !(it.range && nowM >= it.range[1]));
