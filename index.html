@@ -1189,8 +1189,8 @@ function renderNow(box, vis0, nowM) {
     list.forEach(x => { if (!m.has(x.inf.key)) m.set(x.inf.key, { inf: x.inf, items: [] }); m.get(x.inf.key).items.push(x); });
     return [...m.values()].sort((a, b) => (order.get(a.inf.key) ?? 99) - (order.get(b.inf.key) ?? 99) || (GR[a.inf.cls] ?? 9) - (GR[b.inf.cls] ?? 9))
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
-  const SS = { mathematics: 'Math', maths: 'Math', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
-  const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => SS[p.toLowerCase()] || p).join(' / '); };
+  const SS = { mathematics: 'Math', maths: 'Math', math: 'Math', phys: 'Phys', chem: 'Chem', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
+  const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => (SS[p.toLowerCase()] || p).toUpperCase()).join(' / '); };
   const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '');
     const rm = String(r.room || '').toUpperCase().replace(/^PRAYER\s*ROOM$/, 'PR Room').replace(/^PRAYER\s*HALL$/, 'PR Hall');
     const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
