@@ -251,6 +251,27 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .pnow .nteach b{background:#B3121F;animation:tPulse 1.8s ease-in-out infinite}
 @keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(179,18,31,.0);filter:brightness(1)}50%{box-shadow:0 0 0 .5vh rgba(179,18,31,.28);filter:brightness(1.18)}}
 .pnext .nteach b{background:#5a4300}
+/* moving waves + light sweeps (admin board) */
+.npan{position:relative;isolation:isolate}
+.npan:before,.npan:after{content:"";position:absolute;left:0;bottom:0;width:200%;height:11vh;background-repeat:repeat-x;background-size:50% 100%;z-index:-1;pointer-events:none}
+.pnow:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z' fill='%23C8102E'/%3E%3C/svg%3E");opacity:.16;animation:wvA 9s linear infinite}
+.pnow:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z' fill='%23C8102E'/%3E%3C/svg%3E");opacity:.07;height:5vh;animation:wvA 6s linear infinite reverse}
+.pnext:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z' fill='%23D9B441'/%3E%3C/svg%3E");opacity:.24;animation:wvA 11s linear infinite}
+.pnext:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z' fill='%23D9B441'/%3E%3C/svg%3E");opacity:.10;height:5vh;animation:wvA 7s linear infinite reverse}
+@keyframes wvA{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ngrid{background:transparent}
+.npan>header{position:relative;overflow:hidden}
+.npan>header:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:hdSweep 5s ease-in-out infinite}
+.pnext>header:after{animation-delay:2.5s}
+@keyframes hdSweep{0%,60%{transform:translateX(0)}100%{transform:translateX(480%)}}
+.ngh{position:relative;overflow:hidden}
+.ngh:after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:ghSweep 7s ease-in-out infinite}
+.ng:nth-child(2) .ngh:after{animation-delay:.6s}.ng:nth-child(3) .ngh:after{animation-delay:1.2s}.ng:nth-child(4) .ngh:after{animation-delay:1.8s}.ng:nth-child(5) .ngh:after{animation-delay:2.4s}.ng:nth-child(6) .ngh:after{animation-delay:3s}
+@keyframes ghSweep{0%,70%{transform:translateX(0)}100%{transform:translateX(650%)}}
+.ng{background:color-mix(in srgb,var(--c) 10%,rgba(255,255,255,.92))}
+.nbreak{position:relative;overflow:hidden}
+.nbreak:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);animation:nbS 4s ease-in-out infinite}
+@keyframes nbS{to{transform:translateX(100%)}}
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -761,7 +782,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261201-201327';
+const BUILD = '20261201-201513';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
