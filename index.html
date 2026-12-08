@@ -782,7 +782,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261201-201513';
+const BUILD = '20261208-180837';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1830,7 +1830,13 @@ async function runInter(force) {
 /* ================= scheduler ================= */
 function eventsFor(now) {
   const list = [], d = dateStr(now);
-  for (const p of PR(now)) if (p.enabled && /^\d\d:\d\d$/.test(p.time))
+  /* Campus 2 (iota2): the azan plays at the staff prayer time from the timetable (today's master plan break row,
+     e.g. "Asr Break — Jamat 4:25 PM"); if the plan has no row for that prayer, the staff time saved in Settings. */
+  if (IS_CAMPUS2) for (const p of S.prayers) if (p.enabled) {
+    const pj = planJamat(p, now), t = pj ? pj.time : p.time;
+    if (/^\d\d:\d\d$/.test(t)) list.push({ id: p.id, name: p.name, note: (pj && pj.place) || p.note, time: t, audioId: p.id, key: `${d}|${p.id}|${t}` });
+  }
+  if (!IS_CAMPUS2) for (const p of PR(now)) if (p.enabled && /^\d\d:\d\d$/.test(p.time))
   {
     list.push({ id: p.id, name: p.name, note: p.note, time: p.time, audioId: p.id, key: `${d}|${p.id}|${p.time}` });
     if (p.jam && p.jam.time !== p.time) list.push({ id: p.id + '-jamat', name: p.name, note: p.jam.place, place: p.jam.place, time: p.jam.time, audioId: p.id, jamat: true, key: `${d}|${p.id}-jamat|${p.jam.time}` });
