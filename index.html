@@ -550,6 +550,17 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 .nbreak b{color:#8B0A14!important;font-size:2.7vh!important}.nbreak span{color:#8a6a10!important;font-size:2.3vh!important}
 .pnow:before,.pnext:before{opacity:.07!important}.pnow:after,.pnext:after{opacity:.05!important}
 .ngh:after{opacity:.6}
+
+/* uniform rows + special tags (9 Dec) */
+.nspec{font-style:normal;display:inline-block;font:800 .62em var(--display);letter-spacing:.08em;border-radius:99px;padding:.18em .75em;margin-left:.5em;vertical-align:.18em}
+.nspec.big{font-size:.78em;margin-left:0;padding:.22em .9em}
+.sp-c{background:#efe6fb;color:#5b2d91;border:.12vh solid #d9c6f3;animation:spGlow 2.4s ease-in-out infinite}
+.sp-t{background:#e6f4ea;color:#1d6b3a;border:.12vh solid #c4e5cf;animation:spGlow 2.4s ease-in-out infinite}
+.sp-p{background:#eef2f7;color:#3b4a5e;border:.12vh solid #d6dee9}
+@keyframes spGlow{50%{box-shadow:0 0 1.2vh rgba(120,60,200,.35);filter:brightness(1.06)}}
+.nteach b.none{background:transparent!important;border-color:transparent!important;color:#c0b4b7!important}
+.nroom:empty,.nroom{min-width:2.6em;text-align:center}
+.nsec{min-width:5.4em!important}.nsub{min-width:6.9em!important}
 </style>
 </head>
 <body>
@@ -816,7 +827,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261209-173734';
+const BUILD = '20261209-193013';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1251,15 +1262,21 @@ function renderNow(box, vis0, nowM) {
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
   const SS = { mathematics: 'Math', maths: 'Math', math: 'Math', phys: 'Phys', chem: 'Chem', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
   const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => (SS[p.toLowerCase()] || p).toUpperCase()).join(' / '); };
+  /* Every row has the same parts: class · subject (or a special tag) · teacher · room · time. */
+  const SPECIAL = [[/counsel/i, 'COUNSELLING', 'Counsellor', 'sp-c'], [/tarbiy/i, 'TARBIYAH', '', 'sp-t'], [/practi[cs]e/i, 'PRACTICE', '', 'sp-p'], [/revision/i, 'REVISION', '', 'sp-p'], [/(mid|test|exam|quiz)/i, 'TEST', '', 'sp-x'], [/online/i, 'ONLINE', '', 'sp-p'], [/library/i, 'LIBRARY', '', 'sp-p']];
   const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '');
-    const thT = th && !/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s/i.test(th) && !/^[A-Z]{1,3}$/.test(th) ? 'Sir ' + th : th;
+    let thT = th && !/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s/i.test(th) && !/^[A-Z]{1,3}$/.test(th) ? 'Sir ' + th : th;
     const rm = String(r.room || '').toUpperCase().replace(/^PRAYER\s*ROOM$/, 'PR Room').replace(/^PRAYER\s*HALL$/, 'PR Hall');
-    const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
-    return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
-      `<span class="nsub">${esc(sub(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
-      `<span class="nteach">${thT ? '<b>' + esc(thT) + '</b>' : ''}</span>` +
-      `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
-      `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
+    const sj = sub(r.subj), sp = SPECIAL.find(z => z[0].test(n + ' ' + (sj ? '' : String(r.subj || ''))));
+    let subHtml;
+    if (sj) subHtml = esc(sj) + (sp && sp[3] === 'sp-x' ? `<em class="ntag">${esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST')}</em>` : sp && sp[3] !== 'sp-x' ? `<em class="nspec ${sp[3]}">${sp[1]}</em>` : '');
+    else if (sp) { subHtml = `<em class="nspec big ${sp[3]}">${sp[1]}</em>`; if (!thT && sp[2]) thT = sp[2]; }
+    else subHtml = `<em class="nspec big sp-p">${esc((n || 'CLASS').toUpperCase().slice(0, 18))}</em>`;
+    return `<div class="nr"><span class="nsec">${esc(x.k)}</span>` +
+      `<span class="nsub">${subHtml}</span>` +
+      `<span class="nteach"><b${thT ? '' : ' class="none"'}>${esc(thT || '—')}</b></span>` +
+      `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : '—'}</span>` +
+      `<span class="ntime">${isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
   const panel = (title, list, isNow) => {
     const gs = groups(list);
     let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${isNow ? list.length + ' class' + (list.length === 1 ? '' : 'es') + ' running' : list.length ? 'coming up' : ''}</span></header><div class="ngrid">`;
