@@ -782,7 +782,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261208-181213';
+const BUILD = '20261209-131650';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1217,12 +1217,13 @@ function renderNow(box, vis0, nowM) {
       .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
   const SS = { mathematics: 'Math', maths: 'Math', math: 'Math', phys: 'Phys', chem: 'Chem', physics: 'Phys', chemistry: 'Chem', biology: 'Bio', english: 'Eng', 'computer science': 'CS', computer: 'CS', islamiat: 'Isl', islamiyat: 'Isl', 'pakistan studies': 'PST', 'pak studies': 'PST' };
   const sub = c => { const n = String(subjName(c) || '').trim(); return n.split(/\s*\/\s*/).map(p => (SS[p.toLowerCase()] || p).toUpperCase()).join(' / '); };
-  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '').replace(/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s+/i, '');
+  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), th = String(teachName(r.teacher) || '').replace(/\s+[A-Z]\.?$/, '');
+    const thT = th && !/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s/i.test(th) && !/^[A-Z]{1,3}$/.test(th) ? 'Sir ' + th : th;
     const rm = String(r.room || '').toUpperCase().replace(/^PRAYER\s*ROOM$/, 'PR Room').replace(/^PRAYER\s*HALL$/, 'PR Hall');
     const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
     return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
       `<span class="nsub">${esc(sub(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
-      `<span class="nteach">${th ? '<b>' + esc(th) + '</b>' : ''}</span>` +
+      `<span class="nteach">${thT ? '<b>' + esc(thT) + '</b>' : ''}</span>` +
       `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
       `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
   const panel = (title, list, isNow) => {
