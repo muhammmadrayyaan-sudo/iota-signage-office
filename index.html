@@ -586,6 +586,28 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 .npan.two .ngrid{display:block!important;column-count:2;column-gap:1vw}
 .npan.two .ngrid>.ng{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:1.1vh;display:block}
 .npan.two .ngrid>.ng .nr{display:grid}
+
+/* NOW vs NEXT + flowing waves (10 Dec) */
+.bgfx .wv{position:absolute;left:0;width:200%;background-repeat:repeat-x;background-size:50% 100%;will-change:transform}
+.bgfx .w1{bottom:0;height:34vh;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 30 300 30 450 100 S750 170 900 100 S1050 30 1200 100 V200 H0Z' fill='%23C8102E'/%3E%3C/svg%3E");opacity:.13;animation:wvMove 14s linear infinite}
+.bgfx .w2{bottom:0;height:26vh;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 30 300 30 450 100 S750 170 900 100 S1050 30 1200 100 V200 H0Z' fill='%23E8A33D'/%3E%3C/svg%3E");opacity:.16;animation:wvMove 9s linear infinite reverse}
+.bgfx .w3{top:0;height:28vh;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 30 300 30 450 100 S750 170 900 100 S1050 30 1200 100 V200 H0Z' fill='%238E6BD6'/%3E%3C/svg%3E");opacity:.10;transform:scaleY(-1);animation:wvMoveF 17s linear infinite}
+.bgfx .w4{bottom:0;height:18vh;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 30 300 30 450 100 S750 170 900 100 S1050 30 1200 100 V200 H0Z' fill='%23C8102E'/%3E%3C/svg%3E");opacity:.10;animation:wvMove 6s linear infinite}
+@keyframes wvMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wvMoveF{from{transform:scaleY(-1) translateX(0)}to{transform:scaleY(-1) translateX(-50%)}}
+.npan{background:rgba(255,255,255,.62)!important}
+.pnow{background:linear-gradient(180deg,rgba(255,228,233,.88),rgba(255,246,247,.66))!important;border:.3vh solid #C8102E!important;animation:nowGlow 2.2s ease-in-out infinite}
+@keyframes nowGlow{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.0),0 1vh 3vh rgba(200,16,46,.15)}50%{box-shadow:0 0 0 .6vh rgba(200,16,46,.22),0 1vh 3vh rgba(200,16,46,.25)}}
+.pnow>header b{background:#C8102E;color:#fff!important;padding:.25vh 1vw;border-radius:99px;box-shadow:0 .4vh 1.2vh rgba(200,16,46,.35)}
+.pnow>header b:before{background:#fff!important;animation:nDot 1s ease-in-out infinite!important}
+.pnow>header span{color:#B3121F!important;font-weight:800!important}
+.pnext{border:.2vh solid #E3C770!important}
+.pnext>header b{background:#F3E2A6;color:#6b5200!important;padding:.25vh 1vw;border-radius:99px}
+.pnext .ng{opacity:.93}
+.pnow .nr{position:relative}
+.pnow .nr:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:.5vh;border-radius:99px;background:#C8102E;animation:nBar 1.6s ease-in-out infinite}
+@keyframes nBar{50%{opacity:.25}}
+.pnow .ntime{color:#C8102E!important}
 </style>
 </head>
 <body>
@@ -852,7 +874,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261210-155326';
+const BUILD = '20261210-160210';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1259,7 +1281,7 @@ function showBye(box) {
 }
 function renderNow(box, vis0, nowM) {
   box.classList.remove('board'); box.classList.add('nowv');
-  { const host = box.parentElement; if (host && !host.querySelector(':scope > .bgfx')) { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; const f = document.createElement('div'); f.className = 'bgfx'; f.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sw"></i>'; host.insertBefore(f, host.firstChild); } box.style.position = 'relative'; box.style.zIndex = '1'; }
+  { const host = box.parentElement; if (host && !host.querySelector(':scope > .bgfx')) { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; const f = document.createElement('div'); f.className = 'bgfx'; f.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><b class="wv w1"></b><b class="wv w2"></b><b class="wv w3"></b><b class="wv w4"></b><i class="sw"></i>'; host.insertBefore(f, host.firstChild); } box.style.position = 'relative'; box.style.zIndex = '1'; }
   const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
   const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
   const GR = { XII: 0, XI: 1, X: 2, IX: 3 };
