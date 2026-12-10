@@ -315,7 +315,7 @@ body.intervis .card{animation-play-state:paused!important}
 #inter{--bar:3.5vh}#inter.nobar{--bar:0vh}#inter.nobar::before,#inter.nobar::after{display:none}#inter::before,#inter::after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:var(--red)}#inter::after{z-index:5}
 #inter::before{top:0}
 #inter::after{bottom:0}
-.slide{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1s ease;padding:6vh 4vw}
+.slide{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1s ease;padding:6vh 4vw}.slide.on{z-index:2}.slide.leaving{opacity:1!important;z-index:1;transition:none}
 .slide.on{opacity:1}
 .lgs{display:flex;flex-direction:column;align-items:center;gap:3vh}
 .iwb{width:28vh;height:28vh;background:#9e0303;display:flex;align-items:center;justify-content:center;color:#fff;font:italic 900 15vh Georgia,"Times New Roman",serif;text-shadow:1vh 1vh 1.2vh rgba(0,0,0,.7);transform:scale(.75);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease;will-change:transform,opacity}
@@ -532,7 +532,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 .pnext>header{color:#8a6a10!important}
 .npan>header span{color:#9a8a8e!important;font-size:.62em!important;letter-spacing:.04em!important}
 .pnow>header b:before{background:#C8102E!important}
-.ngrid{padding:.6vh 1vw 1.4vh!important;gap:1.1vh 1vw!important;align-content:center!important}
+.ngrid{padding:.6vh 1vw 1.4vh!important;gap:1.1vh 1vw!important;align-content:start!important}
 .ng{background:#fff!important;border:none!important;border-radius:1.4vh!important;box-shadow:0 .4vh 1.4vh rgba(60,20,30,.07);border-left:.7vh solid var(--c)!important}
 .ngh{background:color-mix(in srgb,var(--c) 13%,#fff)!important;color:color-mix(in srgb,var(--c) 75%,#000)!important;font-size:calc(1.9vh*var(--fit,1))!important;letter-spacing:.06em!important;padding:.45vh .9vw!important}
 .nr{padding:.55vh .9vw!important;border-top:.1vh solid rgba(0,0,0,.045)!important;font-size:calc(2.05vh*var(--fit,1))!important}
@@ -561,6 +561,31 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 .nteach b.none{background:transparent!important;border-color:transparent!important;color:#c0b4b7!important}
 .nroom:empty,.nroom{min-width:2.6em;text-align:center}
 .nsec{min-width:5.4em!important}.nsub{min-width:6.9em!important}
+
+/* bold groups, boys/girls chips, live abstract background (10 Dec) */
+.nowv{background:transparent!important}
+.bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#fff5f6 0%,#f7f0ff 45%,#fff8e6 100%)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(5vh);opacity:.55;will-change:transform}
+.bgfx .b1{width:60vh;height:60vh;left:-10vh;top:-15vh;background:radial-gradient(circle,#ff9fb0,transparent 68%);animation:fxA 18s ease-in-out infinite alternate}
+.bgfx .b2{width:70vh;height:70vh;right:-15vh;top:10vh;background:radial-gradient(circle,#ffd77a,transparent 68%);animation:fxB 22s ease-in-out infinite alternate}
+.bgfx .b3{width:55vh;height:55vh;left:35%;bottom:-25vh;background:radial-gradient(circle,#b9a4ff,transparent 68%);animation:fxC 26s ease-in-out infinite alternate}
+.bgfx .b4{width:40vh;height:40vh;left:20%;top:20%;background:radial-gradient(circle,#8fd3ff,transparent 68%);opacity:.35;animation:fxD 30s ease-in-out infinite alternate}
+.bgfx .sw{border-radius:0;filter:none;opacity:1;top:-20%;bottom:-20%;width:18vw;left:-25vw;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:fxSw 9s ease-in-out infinite}
+@keyframes fxA{to{transform:translate(45vw,25vh) scale(1.2)}}
+@keyframes fxB{to{transform:translate(-40vw,20vh) scale(1.1)}}
+@keyframes fxC{to{transform:translate(-25vw,-35vh) scale(1.25)}}
+@keyframes fxD{to{transform:translate(40vw,-10vh) scale(1.3)}}
+@keyframes fxSw{0%,55%{left:-25vw}100%{left:110vw}}
+.nowwrap:before,.nowwrap:after{display:none!important}
+.npan{background:rgba(255,255,255,.72)!important}
+.ng{background:color-mix(in srgb,var(--c) 9%,#fff)!important;border-left:none!important;border:.2vh solid color-mix(in srgb,var(--c) 55%,#fff)!important}
+.ngh{display:flex;align-items:center;justify-content:space-between;background:var(--c)!important;color:var(--on)!important;font-size:calc(2vh*var(--fit,1))!important;font-weight:800!important;letter-spacing:.05em!important;padding:.5vh .9vw!important}
+.gchip{font-style:normal;font:800 .62em var(--display);letter-spacing:.14em;padding:.18em .7em;border-radius:99px;background:rgba(255,255,255,.92)}
+.ng.boys .gchip{color:#1b4f9c}.ng.girls .gchip{color:#b0306a}
+.ng.boys{box-shadow:0 .5vh 1.6vh rgba(27,79,156,.12)!important}.ng.girls{box-shadow:0 .5vh 1.6vh rgba(176,48,106,.12)!important}
+.npan.two .ngrid{display:block!important;column-count:2;column-gap:1vw}
+.npan.two .ngrid>.ng{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:1.1vh;display:block}
+.npan.two .ngrid>.ng .nr{display:grid}
 </style>
 </head>
 <body>
@@ -827,7 +852,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261209-193013';
+const BUILD = '20261210-155326';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1234,6 +1259,7 @@ function showBye(box) {
 }
 function renderNow(box, vis0, nowM) {
   box.classList.remove('board'); box.classList.add('nowv');
+  { const host = box.parentElement; if (host && !host.querySelector(':scope > .bgfx')) { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; const f = document.createElement('div'); f.className = 'bgfx'; f.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sw"></i>'; host.insertBefore(f, host.firstChild); } box.style.position = 'relative'; box.style.zIndex = '1'; }
   const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
   const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
   const GR = { XII: 0, XI: 1, X: 2, IX: 3 };
@@ -1281,7 +1307,7 @@ function renderNow(box, vis0, nowM) {
     const gs = groups(list);
     let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${isNow ? list.length + ' class' + (list.length === 1 ? '' : 'es') + ' running' : list.length ? 'coming up' : ''}</span></header><div class="ngrid">`;
     if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
-    gs.forEach(g => { h += `<div class="ng" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh">${esc(g.inf.label)}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
+    gs.forEach(g => { const gb = /boys/i.test(g.inf.label) ? 'boys' : /girls/i.test(g.inf.label) ? 'girls' : ''; h += `<div class="ng ${gb}" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh"><span>${esc(g.inf.label)}</span>${gb ? `<i class="gchip">${gb === 'boys' ? 'BOYS' : 'GIRLS'}</i>` : ''}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
     return h + '</div></section>'; };
   if (!now.length && !next.length) { showBye(box); return; }
   const wN = now.length + 0.6 * groups(now).length, wX = next.length + 0.6 * groups(next).length;
@@ -1860,8 +1886,10 @@ async function runInter(force) {
       }
       webFails = 0; activeWeb = fr.contentWindow;
     }
-    if (prev) prev.classList.remove('on'); else { o.classList.add('vis'); document.body.classList.add('intervis'); }
-    els[i].classList.add('on'); prev = els[i];
+    if (!prev) { o.classList.add('vis'); document.body.classList.add('intervis'); }
+    els[i].classList.add('on');
+    if (prev) { const pv = prev; pv.classList.add('leaving'); pv.classList.remove('on'); setTimeout(() => pv.classList.remove('leaving'), 1300); }
+    prev = els[i];
     const vd = slides[i].video && els[i].querySelector('video');
     if (vd) { const wake = () => interWake && interWake(); vd.onended = wake; vd.onerror = wake; vd.currentTime = 0; vd.play().catch(() => { vd.muted = true; vd.play().catch(wake); }); }
     { const isW = slides[i].html.indexOf('webslide') > -1, ms = clamp(slides[i].sec, 3, isW ? 600 : 60) * 1000; avNextAt = Date.now() + ms;
