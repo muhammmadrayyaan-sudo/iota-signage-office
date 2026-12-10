@@ -874,7 +874,7 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261210-160210';
+const BUILD = '20261210-163039';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1941,7 +1941,11 @@ function eventsFor(now) {
       const pl = PLAN(), fn = (!planStale && pl && planKey === dateStr(now)) ? String(pl.footerNote || '') : '';
       fn.split(/[|;\n]/).forEach(part => { if (pj || !NAME_RX[p.id].test(part)) return; const m = /(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i.exec(part); const v = m ? parseT(m[1]) : NaN; if (!isNaN(v)) pj = { time: `${pad(Math.floor(v / 60) % 24)}:${pad(v % 60)}`, place: '' }; });
     }
-    const t = pj ? pj.time : p.time;
+    let t = pj ? pj.time : p.time;
+    if (!pj) { /* no prayer row in today's plan: use the saved staff time, but never earlier than the real azan */
+      const real = (PR(now).find(q => q.id === p.id) || {}).time, mm = x => /^\d\d:\d\d$/.test(x || '') ? +x.slice(0, 2) * 60 + +x.slice(3) : NaN;
+      if (!isNaN(mm(real)) && (isNaN(mm(t)) || mm(t) < mm(real))) t = real;
+    }
     if (/^\d\d:\d\d$/.test(t)) list.push({ id: p.id, name: p.name, note: (pj && pj.place) || p.note, time: t, audioId: p.id, key: `${d}|${p.id}|${t}` });
   }
   if (!IS_CAMPUS2) for (const p of PR(now)) if (p.enabled && /^\d\d:\d\d$/.test(p.time))
