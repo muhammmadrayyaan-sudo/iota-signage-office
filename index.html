@@ -619,6 +619,11 @@ body:not(.tv) #avBubble,body:not(.tv) #avPortal,body:not(.tv) #avBurst{display:n
 /* slides on screen: freeze the schedule behind them, then stop drawing it */
 body.intervis #gridWrap *,body.intervis #gridWrap *:before,body.intervis #gridWrap *:after,body.intervis #prayerStrip *{animation-play-state:paused!important}
 body.intercover #main,body.intercover #gridWrap{visibility:hidden}
+/* 17 Dec: smoother slide fades on the TV - overlay on its own layer, everything behind it frozen */
+#inter{will-change:opacity;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.webslide{-webkit-transform:translateZ(0);transform:translateZ(0)}
+body.intervis .bgfx,body.intervis .bgfx *,body.intervis #head *,body.intervis #stage *{animation-play-state:paused!important}
+body.intercover .bgfx{visibility:hidden}
 
 /* NOW: the whole box pulses red */
 .pnow{animation:none!important;overflow:visible!important;border:.45vh solid #C8102E!important;box-shadow:0 1vh 3vh rgba(200,16,46,.18)!important}
@@ -921,7 +926,7 @@ body.intercover #main,body.intercover #gridWrap{visibility:hidden}
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261215-221500';
+const BUILD = '20261217-142800';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1965,12 +1970,15 @@ async function runInter(force) {
       if (!isW) await interSleep(ms);
       else { let left = ms; webHold = false; while (left > 0 && !interAbort) { const t0 = Date.now(); await interSleep(Math.min(left, 1000)); if (!activeWeb) break; if (!webHold) left -= Date.now() - t0; else avNextAt = Date.now() + left; } webHold = false; } }
     if (vd) vd.pause();
-    if (slides[i].web) { activeWeb = null; const fr = els[i].querySelector('iframe'); if (fr) setTimeout(() => { try { fr.src = 'about:blank'; } catch (e) {} }, 900); }
+    if (slides[i].web) { activeWeb = null; const fr = els[i].querySelector('iframe'); if (fr) setTimeout(() => { try { fr.src = 'about:blank'; } catch (e) {} }, 1800); }
   }
   if (!interAbort && (!OFFICE || !prev)) {
     els.forEach(e => e.classList.remove('on'));
-    clearTimeout(coverT); document.body.classList.remove('intercover'); o.classList.remove('vis'); document.body.classList.remove('intervis');
+    clearTimeout(coverT); document.body.classList.remove('intercover');
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120)))); /* let the TV draw the schedule under the slides before the fade starts */
+    o.classList.remove('vis');
     await interSleep(1100);
+    document.body.classList.remove('intervis'); /* animations restart only after the fade */
     if (!interAbort) o.classList.remove('show');
   }
   } catch (e) { console.error(e); clearTimeout(coverT); document.body.classList.remove('intercover'); o.classList.remove('vis', 'show'); document.body.classList.remove('intervis'); }
