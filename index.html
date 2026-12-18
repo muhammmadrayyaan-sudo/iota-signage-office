@@ -662,6 +662,21 @@ body.intercover .bgfx{visibility:hidden}
 /* other activities (extra, revision, online, library): purple */
 .nr.r-a{background:#EEE4FF!important;--pl:#C3A6FF}
 .nspec.sp-a{background:#6A3FC4;color:#fff;border:.12vh solid #6A3FC4}
+
+/* ===== 18 Dec: COMING UP in time columns (NEXT, THEN, THEN), past classes never shown ===== */
+.pnext.slots{display:flex;flex-direction:column}
+.nslots{flex:1;min-height:0;display:flex;gap:.7vw;padding:.7vh .6vw .9vh}
+.nslot{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-radius:1.2vh;background:#fff;border:.25vh solid #E8C76A;overflow:hidden}
+.nslot.first{flex:1.35 1 0;border:.4vh solid #D29B12;box-shadow:0 .6vh 1.8vh rgba(160,110,0,.22)}
+.nsh{display:flex;align-items:baseline;gap:.6vw;padding:.6vh .8vw;background:#FBE7A8;color:#4a3300;font-family:var(--display)}
+.nslot.first .nsh{background:linear-gradient(90deg,#C88A00,#E8B730);color:#2A1A00}
+.nsh b{font-size:calc(1.9vh*var(--fit,1));letter-spacing:.14em;background:#fff;color:#8a5a00;padding:.15vh .7vw;border-radius:99px}
+.nsh .nst{font-size:calc(3.4vh*var(--fit,1));font-weight:900;line-height:1}
+.nsh small{margin-left:auto;font-size:calc(1.6vh*var(--fit,1));font-weight:700;opacity:.85;white-space:nowrap}
+.nslot .ngrid{padding:.6vh .5vw!important;gap:.8vh!important;grid-template-columns:minmax(0,1fr)!important}
+.nslot .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content!important}
+.nslot.later .ng{opacity:.9}
+.nslot.later .nr{font-size:calc(1.85vh*var(--fit,1))!important}
 </style>
 </head>
 <body>
@@ -926,7 +941,7 @@ body.intercover .bgfx{visibility:hidden}
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261217-142800';
+const BUILD = '20261218-153000';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1377,27 +1392,37 @@ function renderNow(box, vis0, nowM) {
       `<span class="nsub">${subHtml}</span>` +
       `<span class="nteach"><b${thT ? '' : ' class="none"'}>${esc(thT || '—')}</b></span>` +
       `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : '—'}</span>` +
-      `<span class="ntime">${isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
+      (isNow === 'slot' ? '' : `<span class="ntime">${isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span>`) + `</div>`; }).join('');
   const panel = (title, list, isNow) => {
     const gs = groups(list);
     let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${list.length ? list.length + ' class' + (list.length === 1 ? '' : 'es') + (isNow ? ' running' : '') : ''}</span></header>${isNow ? '<i class="npulse"></i>' : ''}<div class="ngrid">`;
     if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
     gs.forEach(g => { const gb = /boys/i.test(g.inf.label) ? 'boys' : /girls/i.test(g.inf.label) ? 'girls' : ''; h += `<div class="ng ${gb}" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh"><span>${esc(g.inf.label)}</span>${gb ? `<i class="gchip">${gb === 'boys' ? 'BOYS' : 'GIRLS'}</i>` : ''}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
     return h + '</div></section>'; };
+  const grpHtml = (list, mode) => groups(list).map(g => { const gb = /boys/i.test(g.inf.label) ? 'boys' : /girls/i.test(g.inf.label) ? 'girls' : ''; return `<div class="ng ${gb}" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh"><span>${esc(g.inf.label)}</span>${gb ? `<i class="gchip">${gb === 'boys' ? 'BOYS' : 'GIRLS'}</i>` : ''}</div>${g.items.map(x => row(x, mode)).join('')}</div>`; }).join('');
+  /* 18 Dec: COMING UP split by start time - NEXT slot first (left), then the later ones, so the floor officer reads it at a glance */
+  const slotPanel = list => {
+    const by = new Map(); list.forEach(x => { if (!by.has(x.a)) by.set(x.a, []); by.get(x.a).push(x); });
+    const ks = [...by.keys()].sort((a, b) => a - b).slice(0, 3);
+    let h = `<section class="npan pnext slots"><header><b>COMING UP</b><span>${list.length} class${list.length === 1 ? '' : 'es'}</span></header><div class="nslots">`;
+    ks.forEach((k, i) => { const L = by.get(k);
+      h += `<div class="nslot${i ? ' later' : ' first'}"><div class="nsh"><b>${i ? 'THEN' : 'NEXT'}</b><span class="nst">${hm(k)}</span><small>in ${mins(k - nowM)} · ${L.length} class${L.length === 1 ? '' : 'es'}</small></div><div class="ngrid">${grpHtml(L, 'slot')}</div></div>`; });
+    return h + '</div></section>'; };
   if (!now.length && !next.length) { showBye(box); return; }
   const wN = now.length + 0.6 * groups(now).length, wX = next.length + 0.6 * groups(next).length;
   const firstNext = next.length ? Math.min(...next.map(x => x.a)) : 0;
   const hm = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0'); };
   let inner;
-  if (!now.length) inner = `<div class="nbreak"><b>No class running right now</b><span>Next classes start at ${hm(firstNext)} · in ${mins(firstNext - nowM)}</span></div>` + panel('COMING UP', next, false).replace('class="npan pnext"', 'class="npan pnext solo"');
+  if (!now.length) inner = `<div class="nbreak"><b>No class running right now</b><span>Next classes start at ${hm(firstNext)} · in ${mins(firstNext - nowM)}</span></div>` + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots solo"');
   else if (!next.length) inner = panel('NOW', now, true).replace('class="npan pnow"', 'class="npan pnow solo"');
-  else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${Math.max(0.6, Math.min(1.7, wN / wX)).toFixed(2)} 1 0"`) + panel('COMING UP', next, false).replace('class="npan pnext"', 'class="npan pnext" style="flex:1 1 0"');
+  else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${Math.max(0.55, Math.min(1.1, wN / wX)).toFixed(2)} 1 0"`) + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots" style="flex:1.25 1 0"');
   box.innerHTML = `<div class="nowwrap${!now.length ? ' col' : ''}">${inner}</div>`;
   const clipped = p => [].some.call(p.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) ||
     [].some.call(p.querySelectorAll('.nr > span'), c => c.scrollWidth > c.clientWidth + 1) ||
     [].some.call(p.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 1);
   const fitOne = p => { let f = 1.12; p.style.setProperty('--fit', f.toFixed(2)); for (let q = 0; q < 30 && f > 0.45 && clipped(p); q++) { f -= 0.05; p.style.setProperty('--fit', f.toFixed(2)); } return f; };
   box.querySelectorAll('.npan').forEach(p => {
+    if (p.classList.contains('slots')) { fitOne(p); return; }
     p.classList.remove('two'); const wide = p.clientWidth > window.innerWidth * 0.55, many = p.querySelectorAll('.ng').length > 1;
     if (wide && many) { p.classList.add('two'); const f2 = fitOne(p); if (f2 < 0.8) { p.classList.remove('two'); const f1 = fitOne(p); if (f1 < f2) { p.classList.add('two'); fitOne(p); } } }
     else { const f1 = fitOne(p); if (f1 < 1.0 && many) { p.classList.add('two'); const f2 = fitOne(p); if (f2 <= f1 + 0.05) { p.classList.remove('two'); fitOne(p); } } }
