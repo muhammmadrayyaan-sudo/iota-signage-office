@@ -685,6 +685,12 @@ body.intercover .bgfx{visibility:hidden}
 .nr .nroom:after{content:"";position:absolute;inset:-.35vh;border-radius:99px;border:.35vh solid #FFC400;box-shadow:0 0 1.6vh .4vh rgba(255,196,0,.85);opacity:.1;pointer-events:none;will-change:opacity;animation:roomPulse 1.6s ease-in-out infinite}
 .nr .nroom.none{background:none!important;color:#999!important;box-shadow:none}.nr .nroom.none:after{display:none}
 @keyframes roomPulse{0%,100%{opacity:.1}50%{opacity:1}}
+/* 21 Dec (2): each group stands out in its own colour - bigger, bolder header bar, thicker coloured frame; rooms a little bigger */
+.ngh{font-size:calc(2.9vh*var(--fit,1))!important;font-weight:900!important;letter-spacing:.06em!important;padding:.75vh 1vw!important;text-shadow:0 .1vh .2vh rgba(0,0,0,.15)}
+.ngh .gchip{font-size:.55em!important}
+.ng{border:.45vh solid var(--c)!important;box-shadow:0 .6vh 1.8vh color-mix(in srgb,var(--c) 30%,transparent)!important}
+.nr .nsec{font-size:1.08em}
+.nr .nroom{font-size:1.3em!important;padding:.1em .85em!important}
 body.intervis .nr .nroom:after{animation-play-state:paused}
 </style>
 </head>
@@ -950,7 +956,7 @@ body.intervis .nr .nroom:after{animation-play-state:paused}
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261221-210000';
+const BUILD = '20261221-213000';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
