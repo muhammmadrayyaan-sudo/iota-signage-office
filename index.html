@@ -677,6 +677,15 @@ body.intercover .bgfx{visibility:hidden}
 .nslot .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content!important}
 .nslot.later .ng{opacity:.9}
 .nslot.later .nr{font-size:calc(1.85vh*var(--fit,1))!important}
+
+/* ===== 21 Dec: group code and room number stand out; the room pill blinks like the special rows ===== */
+.nr .nsec{display:inline-block;background:var(--c);color:var(--on)!important;border-radius:.7vh;padding:.05em .45em;font-weight:900!important;letter-spacing:.03em;text-align:center;box-shadow:inset 0 0 0 .15vh rgba(0,0,0,.18)}
+.nr .nroom{position:relative;background:#1B1F3B!important;color:#fff!important;font-weight:900!important;font-size:1.12em!important;letter-spacing:.04em;opacity:1!important;padding:.08em .75em!important;min-width:3em;box-shadow:0 .3vh .9vh rgba(0,0,0,.25)}
+.nr .nroom.mv{background:#E07A00!important}
+.nr .nroom:after{content:"";position:absolute;inset:-.35vh;border-radius:99px;border:.35vh solid #FFC400;box-shadow:0 0 1.6vh .4vh rgba(255,196,0,.85);opacity:.1;pointer-events:none;will-change:opacity;animation:roomPulse 1.6s ease-in-out infinite}
+.nr .nroom.none{background:none!important;color:#999!important;box-shadow:none}.nr .nroom.none:after{display:none}
+@keyframes roomPulse{0%,100%{opacity:.1}50%{opacity:1}}
+body.intervis .nr .nroom:after{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -941,7 +950,7 @@ body.intercover .bgfx{visibility:hidden}
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261218-151500';
+const BUILD = '20261221-210000';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1028,7 +1037,7 @@ const DEFAULTS = {
 
 const ADMIN = /[?&]admin\b/.test(location.search);
 let OFFICE = false;
-const calcOffice = () => { OFFICE = IS_OFFICE_SITE && !ADMIN && (S.officeMode === 'slides' || (IS_CAMPUS2 && !pvDate && !((S.plans || {})[dateStr(new Date())]))); };
+const calcOffice = () => { OFFICE = IS_OFFICE_SITE && !ADMIN && S.officeMode === 'slides'; }; /* 21 Dec: Campus 2 no longer turns into a slides-only loop when today's plan is missing */
 let S;
 function load() {
   let s = {};
@@ -1391,7 +1400,7 @@ function renderNow(box, vis0, nowM) {
     return `<div class="nr${sp && ROWC[sp[3]] ? ' sp ' + ROWC[sp[3]] : ''}"><span class="nsec">${esc(x.k)}</span>` +
       `<span class="nsub">${subHtml}</span>` +
       `<span class="nteach"><b${thT ? '' : ' class="none"'}>${esc(thT || '—')}</b></span>` +
-      `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : '—'}</span>` +
+      `<span class="nroom${rf ? ' mv' : ''}${rm ? '' : ' none'}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : '—'}</span>` +
       (isNow === 'slot' ? '' : `<span class="ntime">${isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span>`) + `</div>`; }).join('');
   const panel = (title, list, isNow) => {
     const gs = groups(list);
@@ -1578,6 +1587,7 @@ function renderByClass(box, vis0, nowM) {
 }
 function renderGrid() {
   const box = $('#gridWrap'), d = new Date(), nowM = d.getHours() * 60 + d.getMinutes();
+  if (IS_CAMPUS2 && !ADMIN && !pvDate) { const p0 = PLAN(); if (!p0 || planStale) { box.classList.remove('board'); box.classList.add('nowv'); box.innerHTML = `<div class="nowwrap col"><div class="nbreak"><b>Today’s master plan is not uploaded yet</b><span>It will appear here by itself as soon as it is uploaded</span></div></div>`; return; } } /* 21 Dec */
   const floors = parseFloors(), known = new Set(floors.flatMap(f => f.rooms.map(x => x.toUpperCase()))), extra = [];
   ROWS().forEach(r => { if (r.kind !== 'break') { const k = roomKey(r); if (!known.has(k) && !extra.includes(k)) extra.push(k); } });
   if (extra.length) floors.push({ name: 'Other', rooms: extra });
@@ -1589,7 +1599,7 @@ function renderGrid() {
   const vis = cut >= items.length ? [] : items.slice(from);
   if (!vis.length) { showBye(box); return; }
   if (S.layout === 'grid') { renderByClass(box, vis, nowM); return; }
-  if (S.layout !== 'room') { if (IS_OFFICE_SITE && !IS_CAMPUS2) { renderNow(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
+  if (S.layout !== 'room') { if (IS_OFFICE_SITE) { renderNow(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
   const rowsTpl = 'auto auto ' + vis.map(it => it.kind === 'break' ? 'auto' : 'minmax(0,1fr)').join(' ');
   let h = `<div class="g" style="grid-template-columns:10vw repeat(${rooms.length},minmax(0,1fr));grid-template-rows:${rowsTpl}">`;
   h += '<div class="gh gcorner" style="grid-row:1 / span 2;grid-column:1">Time</div>';
