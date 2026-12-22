@@ -162,6 +162,11 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .rules .hand-m{transform-origin:12px 12px;animation:rSpin 4s linear infinite}
 .rules .hand-h{transform-origin:12px 12px;animation:rSpin 48s linear infinite}
 @keyframes rSpin{to{transform:rotate(360deg)}}
+#curt{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s .8s}
+#curt i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#6d0008,#b30510 55%,#8a0009);transition:transform .75s cubic-bezier(.65,0,.25,1);will-change:transform}
+#curt i.l{left:0;transform:translateX(-101%);border-right:.5vh solid #F2C14E}#curt i.r{right:0;transform:translateX(101%);border-left:.5vh solid #F2C14E}
+#curt img{position:absolute;left:50%;top:50%;height:34vh;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .3s,transform .5s}
+#curt.shut{visibility:visible;transition:none}#curt.shut i{transform:none}#curt.shut img{opacity:1;transform:translate(-50%,-50%);transition-delay:.45s}
 </style></head><body><div id="stage"><section class="slide green rules"><div class="bg"></div><div class="deco"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div><div class="sheen"></div><img class="mark" src="assets/emblem_white.png"><div class="stage"><div class="dots"></div>
  <div class="rl">
   <div class="kick left-in" style="--d:.1s">Campus Rules</div>
@@ -198,7 +203,18 @@ function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);
 addEventListener('resize',fit); fit();
 document.documentElement.style.setProperty('--dur', DUR/1000+'s');
 var slides=[].slice.call(document.querySelectorAll('.slide')), cur=-1;
+var shut=null;
+function curtain(on){var c=document.getElementById('curt');if(c)c.className=on?'shut':'';}
+/* 22 Dec: red curtain between slides; the next slide starts its own animation as the curtain opens */
 function go(n){
+  if(shut){clearTimeout(shut);shut=null;curtain(false);}
+  if(cur<0||n===cur){swap(n);return;}
+  curtain(true);
+  shut=setTimeout(function(){var p=slides[cur];if(p)p.className=p.className.replace(/ (on|show|leaving)\b/g,'');cur=-1;swap(n);shut=setTimeout(function(){shut=null;curtain(false);},150);},1050);
+}
+/* the timetable page calls this when its curtain opens, so the first slide's animation is seen from the start */
+function replay(){var p=slides[cur];if(!p)return;p.classList.remove('show');void p.offsetWidth;p.classList.add('show');tick();}
+function swap(n){
   var prev=slides[cur], next=slides[n];
   if(prev){prev.classList.add('leaving');}
   next.classList.add('show'); void next.offsetWidth; next.classList.add('on');
@@ -216,4 +232,4 @@ addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='Med
 ['mousemove','touchstart'].forEach(function(ev){addEventListener(ev,showCtl,{passive:true});});
 function start(){if(started)return;started=true;go(0);tick();}
 if(document.readyState==='complete')start();else{addEventListener('load',start);setTimeout(start,6000);}
-</script><div id="pz">PAUSED</div><div id="ctl"><button onclick="cmd('prev')">&#9664;</button><button id="bp" onclick="cmd('pause')">&#10074;&#10074;</button><button onclick="cmd('next')">&#9654;</button></div></body></html>
+</script><div id="curt"><i class="l"></i><i class="r"></i><img src="assets/emblem_white.png" alt=""></div><div id="pz">PAUSED</div><div id="ctl"><button onclick="cmd('prev')">&#9664;</button><button id="bp" onclick="cmd('pause')">&#10074;&#10074;</button><button onclick="cmd('next')">&#9654;</button></div></body></html>

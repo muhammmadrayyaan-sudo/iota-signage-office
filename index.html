@@ -706,7 +706,18 @@ body.big .nr .ntime small{font-size:.8em!important}
 body.big .nslot.later .ng{opacity:1}
 body.big .one .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content max-content!important;grid-template-areas:"sec sub teach room time"!important}
 body.big .nslot.one .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;grid-template-areas:"sec sub teach room"!important}
-body.big .one .nr .nsec{min-width:3.6em!important}body.big .one .nr .nsub{min-width:3.6em!important;white-space:nowrap;flex-wrap:nowrap}
+body.big .one .nr .nsec{min-width:3.4em!important;justify-self:start}body.big .one .nr .nsub{min-width:3.5em!important}
+body.big .one .nr{grid-template-columns:4.5em fit-content(7em) minmax(0,1fr) max-content max-content!important}
+body.big .nslot.one .nr{grid-template-columns:4.5em fit-content(7em) minmax(0,1fr) max-content!important}
+body.big .one .nr .nsec{width:100%;min-width:0!important;padding-left:.1em;padding-right:.1em}
+body.big .nslot.first,body.big .nslot.later{flex:1 1 0}
+/* red curtain between the timetable and the slides (transform only, light for the TV) */
+#curt{position:fixed;inset:0;z-index:30;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s .8s}
+#curt i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#6d0008,#b30510 55%,#8a0009);transition:transform .75s cubic-bezier(.65,0,.25,1);will-change:transform}
+#curt i.l{left:0;transform:translateX(-101%);border-right:.5vh solid #F2C14E}#curt i.r{right:0;transform:translateX(101%);border-left:.5vh solid #F2C14E}
+#curt img{position:absolute;left:50%;top:50%;height:34vh;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .3s,transform .5s}
+#curt.shut{visibility:visible;transition:none}#curt.shut i{transform:none}#curt.shut img{opacity:1;transform:translate(-50%,-50%);transition-delay:.45s}
+#inter.cut,#inter.cut .slide{transition:none}
 body.big .ngh{font-size:calc(2.5vh*var(--fit,1))!important;padding:.3em .6em!important}
 body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!important}body.big .nsh small{font-size:1.9vh!important}
 </style>
@@ -973,10 +984,11 @@ body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!impor
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261222-125000';
+const BUILD = '20261222-131500';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
+const BIG = IS_OFFICE_SITE && !IS_CAMPUS2; /* IW admin only */
 if (!window.structuredClone) window.structuredClone = o => JSON.parse(JSON.stringify(o));
 window.__isAdmin = /[?&]admin\b/.test(location.search);
 window.__safeReload = function (why) { /* reload only if the site is reachable and we have not just reloaded (prevents loops and blank error pages) */
@@ -1380,7 +1392,7 @@ function showBye(box) {
 }
 function renderNow(box, vis0, nowM) {
   box.classList.remove('board'); box.classList.add('nowv');
-  const BIG = IS_OFFICE_SITE && !IS_CAMPUS2; document.body.classList.toggle('big', BIG); /* 22 Dec: larger class rows, IW admin only */
+  document.body.classList.toggle('big', BIG); /* 22 Dec: larger class rows, IW admin only */
   { const host = box.parentElement; if (host && !host.querySelector(':scope > .bgfx')) { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; const f = document.createElement('div'); f.className = 'bgfx'; f.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><b class="wv w1"></b><b class="wv w2"></b><b class="wv w3"></b><b class="wv w4"></b><i class="sw"></i>'; host.insertBefore(f, host.firstChild); } box.style.position = 'relative'; box.style.zIndex = '1'; }
   const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
   const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
@@ -1392,11 +1404,12 @@ function renderNow(box, vis0, nowM) {
     const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
     if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
     const L = secs.get(k).slots; let sl = L.find(x => x.it === it); if (!sl) L.push(sl = { it, rs: [] }); sl.rs.push(r); })));
-  const now = [], next = [];
+  const now = [], next = [], nextAll = [];
   secs.forEach(({ inf, slots }, k) => {
     slots.sort((a, b) => a.it.range[0] - b.it.range[0]);
     const runs = []; slots.forEach(sl => { const p = runs[runs.length - 1];
       if (p && sig(p.rs) === sig(sl.rs) && sl.it.range[0] - p.b.range[1] <= 45) p.b = sl.it; else runs.push({ a: sl.it, b: sl.it, rs: sl.rs }); });
+    if (BIG) slots.forEach(sl => { if (sl.it.range[0] > nowM) nextAll.push({ k, inf, rs: sl.rs, a: sl.it.range[0], b: sl.it.range[1], tm: fmtRange(sl.it.time) }); }); /* every class of a slot, not only each section's next one */
     const cur = runs.find(x => nowM >= x.a.range[0] && nowM < x.b.range[1]);
     const nx = runs.find(x => x.a.range[0] > nowM);
     const pack = x => ({ k, inf, rs: x.rs, a: x.a.range[0], b: x.b.range[1], tm: fmtRange(ends(x.a.time)[0] + '-' + (ends(x.b.time)[1] || '')) });
@@ -1428,19 +1441,22 @@ function renderNow(box, vis0, nowM) {
       (isNow === 'slot' ? '' : `<span class="ntime">${isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span>`) + `</div>`; }).join('');
   const panel = (title, list, isNow) => {
     const gs = groups(list);
-    let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${list.length ? list.length + ' class' + (list.length === 1 ? '' : 'es') + (isNow ? ' running' : '') : ''}</span></header>${isNow ? '<i class="npulse"></i>' : ''}<div class="ngrid">`;
+    let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${list.length ? (BIG ? list.reduce((n, x) => n + x.rs.length, 0) : list.length) + ' class' + ((BIG ? list.reduce((n, x) => n + x.rs.length, 0) : list.length) === 1 ? '' : 'es') + (isNow ? ' running' : '') : ''}</span></header>${isNow ? '<i class="npulse"></i>' : ''}<div class="ngrid">`;
     if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
     gs.forEach(g => { const gb = /boys/i.test(g.inf.label) ? 'boys' : /girls/i.test(g.inf.label) ? 'girls' : ''; h += `<div class="ng ${gb}" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh"><span>${esc(g.inf.label)}</span>${gb ? `<i class="gchip">${gb === 'boys' ? 'BOYS' : 'GIRLS'}</i>` : ''}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
     return h + '</div></section>'; };
   const grpHtml = (list, mode) => groups(list).map(g => { const gb = /boys/i.test(g.inf.label) ? 'boys' : /girls/i.test(g.inf.label) ? 'girls' : ''; return `<div class="ng ${gb}" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh"><span>${esc(g.inf.label)}</span>${gb ? `<i class="gchip">${gb === 'boys' ? 'BOYS' : 'GIRLS'}</i>` : ''}</div>${g.items.map(x => row(x, mode)).join('')}</div>`; }).join('');
   /* 18 Dec: COMING UP split by start time - NEXT slot first (left), then the later ones, so the floor officer reads it at a glance */
+  const cnt = L => BIG ? L.reduce((n, x) => n + x.rs.length, 0) : L.length;
   const slotPanel = list => {
     const by = new Map(); list.forEach(x => { if (!by.has(x.a)) by.set(x.a, []); by.get(x.a).push(x); });
     const ks = [...by.keys()].sort((a, b) => a - b).slice(0, 3);
-    let h = `<section class="npan pnext slots"><header><b>COMING UP</b><span>${list.length} class${list.length === 1 ? '' : 'es'}</span></header><div class="nslots">`;
+    if (BIG) { ks.length = Math.min(ks.length, 2); list = ks.flatMap(k => by.get(k)); }
+    let h = `<section class="npan pnext slots"><header><b>COMING UP</b><span>${cnt(list)} class${cnt(list) === 1 ? '' : 'es'}</span></header><div class="nslots">`;
     ks.forEach((k, i) => { const L = by.get(k);
-      h += `<div class="nslot${i ? ' later' : ' first'}"><div class="nsh"><b>${i ? 'THEN' : 'NEXT'}</b><span class="nst">${hm(k)}</span><small>in ${mins(k - nowM)}${BIG && i ? '</small><small hidden>' : ''} · ${L.length} class${L.length === 1 ? '' : 'es'}</small></div><div class="ngrid">${grpHtml(L, 'slot')}</div></div>`; });
+      h += `<div class="nslot${i ? ' later' : ' first'}"><div class="nsh"><b>${i ? 'THEN' : 'NEXT'}</b><span class="nst">${hm(k)}</span><small>in ${mins(k - nowM)}${BIG && i ? '</small><small hidden>' : ''} · ${cnt(L)} class${cnt(L) === 1 ? '' : 'es'}</small></div><div class="ngrid">${grpHtml(L, 'slot')}</div></div>`; });
     return h + '</div></section>'; };
+  if (BIG) next.splice(0, next.length, ...nextAll);
   if (!now.length && !next.length) { showBye(box); return; }
   const wN = now.length + 0.6 * groups(now).length, wX = next.length + 0.6 * groups(next).length;
   const firstNext = next.length ? Math.min(...next.map(x => x.a)) : 0;
@@ -1448,22 +1464,22 @@ function renderNow(box, vis0, nowM) {
   let inner;
   if (!now.length) inner = `<div class="nbreak"><b>No class running right now</b><span>Next classes start at ${hm(firstNext)} · in ${mins(firstNext - nowM)}</span></div>` + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots solo"');
   else if (!next.length) inner = panel('NOW', now, true).replace('class="npan pnow"', 'class="npan pnow solo"');
-  else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${Math.max(0.55, Math.min(1.1, wN / wX)).toFixed(2)} 1 0"`) + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots" style="flex:1.25 1 0"');
+  else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${BIG ? 0.66 : Math.max(0.55, Math.min(1.1, wN / wX)).toFixed(2)} 1 0"`) + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots" style="flex:1.25 1 0"');
   box.innerHTML = `<div class="nowwrap${!now.length ? ' col' : ''}">${inner}</div>`;
   const clipped = p => [].some.call(p.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1 || (BIG && g.scrollWidth > g.clientWidth + 1)) ||
     [].some.call(p.querySelectorAll(BIG ? '.nr > span:not(.nroom)' : '.nr > span'), c => c.scrollWidth > c.clientWidth + 1) ||
     [].some.call(p.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 1);
-  const fitBig = p => { /* largest size (0.45-1.9) at which nothing is cut off; the glow around the room pill is not text, so it is not measured */
-    let lo = 0.45, hi = 1.9; const set = f => p.style.setProperty('--fit', f.toFixed(3));
-    set(hi); if (!clipped(p)) return hi;
+  const fitBig = (p, hi) => { /* largest size at which nothing is cut off; the glow around the room pill is not text, so it is not measured */
+    let lo = 0.45; const set = f => p.style.setProperty('--fit', f.toFixed(3));
+    p.classList.add('one'); set(hi); if (!clipped(p)) return hi;
     for (let q = 0; q < 7; q++) { const m = (lo + hi) / 2; set(m); if (clipped(p)) hi = m; else lo = m; }
     set(lo); return lo; };
-  const fitBest = p => { /* two-line rows or one-line rows, whichever gives the larger text */
-    p.classList.remove('one'); const a = fitBig(p); p.classList.add('one'); const b = fitBig(p);
-    if (b > a * 1.03) return b; p.classList.remove('one'); p.style.setProperty('--fit', a.toFixed(3)); return a; };
   const fitOne = p => { let f = 1.12; p.style.setProperty('--fit', f.toFixed(2)); for (let q = 0; q < 30 && f > 0.45 && clipped(p); q++) { f -= 0.05; p.style.setProperty('--fit', f.toFixed(2)); } return f; };
   box.querySelectorAll('.npan').forEach(p => {
-    if (BIG) { p.classList.remove('two'); if (p.classList.contains('slots')) p.querySelectorAll('.nslot').forEach(fitBest); else if (fitBest(p) < 1 && p.querySelectorAll('.ng').length > 1 && p.clientWidth > window.innerWidth * 0.55) { const f1 = fitBest(p); p.classList.add('two'); if (fitBest(p) < f1) { p.classList.remove('two'); fitBest(p); } } return; }
+    if (BIG) { p.classList.remove('two');
+      if (p.classList.contains('slots')) { const L = [...p.querySelectorAll('.nslot')], f = Math.min(...L.map(x => fitBig(x, 1.25))); L.forEach(x => x.style.setProperty('--fit', f.toFixed(3))); return; }
+      if (p.clientWidth > window.innerWidth * 0.55 && p.querySelectorAll('.ng').length > 1) p.classList.add('two');
+      fitBig(p, 1.25); return; }
     if (p.classList.contains('slots')) { fitOne(p); return; }
     p.classList.remove('two'); const wide = p.clientWidth > window.innerWidth * 0.55, many = p.querySelectorAll('.ng').length > 1;
     if (wide && many) { p.classList.add('two'); const f2 = fitOne(p); if (f2 < 0.8) { p.classList.remove('two'); const f1 = fitOne(p); if (f1 < f2) { p.classList.add('two'); fitOne(p); } } }
@@ -1991,6 +2007,7 @@ addEventListener('message', e => { if (e && e.data === 'slidesDone' && activeWeb
 function abortInter() {
   if (!interRunning) return;
   interAbort = true; if (interWake) interWake(); $$('#inter video').forEach(v => v.pause());
+  { const c = $('#curt'); if (c) c.classList.remove('shut'); }
   clearTimeout(coverT); document.body.classList.remove('intercover'); $('#inter').classList.remove('vis', 'show'); document.body.classList.remove('intervis');
 }
 const imgReady = im => new Promise(res => {
@@ -1999,6 +2016,9 @@ const imgReady = im => new Promise(res => {
   im.addEventListener('load', () => { clearTimeout(t); res(true); }, { once: true });
   im.addEventListener('error', () => { clearTimeout(t); res(false); }, { once: true });
 });
+const curtain = async on => { /* closes / opens the red curtain */
+  let c = $('#curt'); if (!c) { c = document.createElement('div'); c.id = 'curt'; c.innerHTML = '<i class="l"></i><i class="r"></i><img src="slides/assets/emblem_white.png" alt="">'; document.body.appendChild(c); void c.offsetWidth; }
+  c.classList.toggle('shut', on); await new Promise(r => setTimeout(r, on ? 1050 : 800)); };
 async function runInter(force) {
   clearTimeout(interTimer);
   if (interRunning) return;
@@ -2010,6 +2030,7 @@ async function runInter(force) {
   box.innerHTML = slides.map(s => `<div class="slide">${s.html}</div>`).join('');
   const els = $$('.slide', box);
   o.classList.toggle('nobar', S.interBar === false);
+  o.classList.toggle('cut', BIG);
   o.classList.add('show');
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   /* The overlay only becomes visible once a slide is actually ready, so a slow or missing internet never shows a blank white screen. */
@@ -2028,10 +2049,12 @@ async function runInter(force) {
       }
       webFails = 0; activeWeb = fr.contentWindow;
     }
+    const first = BIG && !prev; if (first) { await curtain(true); if (interAbort) break; try { const w = els[i].querySelector('iframe').contentWindow; if (w.replay) w.replay(); } catch (e) {} }
     if (!prev) { o.classList.add('vis'); document.body.classList.add('intervis'); clearTimeout(coverT); coverT = setTimeout(() => { if (o.classList.contains('vis')) document.body.classList.add('intercover'); }, 1200); }
     els[i].classList.add('on');
     if (prev) { const pv = prev; pv.classList.add('leaving'); pv.classList.remove('on'); setTimeout(() => pv.classList.remove('leaving'), 1300); }
     prev = els[i];
+    if (first) { await new Promise(r => setTimeout(r, 150)); curtain(false); }
     const vd = slides[i].video && els[i].querySelector('video');
     if (vd) { const wake = () => interWake && interWake(); vd.onended = wake; vd.onerror = wake; vd.currentTime = 0; vd.play().catch(() => { vd.muted = true; vd.play().catch(wake); }); }
     { const isW = slides[i].html.indexOf('webslide') > -1, ms = clamp(slides[i].sec, 3, isW ? 600 : 60) * 1000; avNextAt = Date.now() + ms;
@@ -2041,10 +2064,12 @@ async function runInter(force) {
     if (slides[i].web) { activeWeb = null; const fr = els[i].querySelector('iframe'); if (fr) setTimeout(() => { try { fr.src = 'about:blank'; } catch (e) {} }, 1800); }
   }
   if (!interAbort && (!OFFICE || !prev)) {
+    if (BIG && prev) await curtain(true);
     els.forEach(e => e.classList.remove('on'));
     clearTimeout(coverT); document.body.classList.remove('intercover');
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120)))); /* let the TV draw the schedule under the slides before the fade starts */
     o.classList.remove('vis');
+    if (BIG && prev) { await new Promise(r => setTimeout(r, 150)); curtain(false); }
     await interSleep(1100);
     document.body.classList.remove('intervis'); /* animations restart only after the fade */
     if (!interAbort) o.classList.remove('show');
