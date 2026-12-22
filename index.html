@@ -692,6 +692,23 @@ body.intercover .bgfx{visibility:hidden}
 .nr .nsec{font-size:1.08em}
 .nr .nroom{font-size:1.3em!important;padding:.1em .85em!important}
 body.intervis .nr .nroom:after{animation-play-state:paused}
+
+/* ===== 22 Dec: IW admin only (body.big) - class rows as large as the space allows: class + subject on top, teacher below, room on the right ===== */
+body.big .npan .nr{grid-template-columns:max-content minmax(0,1fr) max-content!important;grid-template-areas:"sec sub room" "teach teach time"!important;gap:.18em .5em!important;padding:.32em .5em!important;font-size:calc(2.7vh*var(--fit,1))!important;align-items:center}
+body.big .nslot .nr{grid-template-areas:"sec sub room" "teach teach room"!important}
+body.big .nr .nsec{grid-area:sec;min-width:2.5em!important;font-size:1.15em!important}
+body.big .nr .nsub{grid-area:sub;min-width:0!important;font-size:1.3em!important;flex-wrap:wrap;white-space:normal;line-height:1.1}
+body.big .nr .nteach{grid-area:teach;padding:0!important;min-width:0}
+body.big .nr .nteach b{font-size:1.08em!important}
+body.big .nr .nroom{grid-area:room;font-size:1.45em!important;padding:.08em .6em!important;min-width:2.3em!important}
+body.big .nr .ntime{grid-area:time;text-align:center;font-size:.85em!important;line-height:1.1}
+body.big .nr .ntime small{font-size:.8em!important}
+body.big .nslot.later .ng{opacity:1}
+body.big .one .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content max-content!important;grid-template-areas:"sec sub teach room time"!important}
+body.big .nslot.one .nr{grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;grid-template-areas:"sec sub teach room"!important}
+body.big .one .nr .nsec{min-width:3.6em!important}body.big .one .nr .nsub{min-width:3.6em!important;white-space:nowrap;flex-wrap:nowrap}
+body.big .ngh{font-size:calc(2.5vh*var(--fit,1))!important;padding:.3em .6em!important}
+body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!important}body.big .nsh small{font-size:1.9vh!important}
 </style>
 </head>
 <body>
@@ -956,7 +973,7 @@ body.intervis .nr .nroom:after{animation-play-state:paused}
 /* One file for BOTH screens. Any web address containing a word in OFFICE_WORDS is the office slideshow site. */
 const OFFICE_WORDS = ['iwadmin', 'iwcampus2', 'iota2'];
 const IS_CAMPUS2 = (location.hostname.indexOf('iwcampus2') > -1 || location.hostname.indexOf('iota2') > -1) || /[?&]screen=campus2/.test(location.search); /* Campus 2 site: own data, own timetable */
-const BUILD = '20261221-213000';
+const BUILD = '20261222-125000';
 const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1) || /[?&]screen=(office|campus2)/.test(location.search);
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
@@ -1363,6 +1380,7 @@ function showBye(box) {
 }
 function renderNow(box, vis0, nowM) {
   box.classList.remove('board'); box.classList.add('nowv');
+  const BIG = IS_OFFICE_SITE && !IS_CAMPUS2; document.body.classList.toggle('big', BIG); /* 22 Dec: larger class rows, IW admin only */
   { const host = box.parentElement; if (host && !host.querySelector(':scope > .bgfx')) { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; const f = document.createElement('div'); f.className = 'bgfx'; f.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><b class="wv w1"></b><b class="wv w2"></b><b class="wv w3"></b><b class="wv w4"></b><i class="sw"></i>'; host.insertBefore(f, host.firstChild); } box.style.position = 'relative'; box.style.zIndex = '1'; }
   const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
   const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
@@ -1421,7 +1439,7 @@ function renderNow(box, vis0, nowM) {
     const ks = [...by.keys()].sort((a, b) => a - b).slice(0, 3);
     let h = `<section class="npan pnext slots"><header><b>COMING UP</b><span>${list.length} class${list.length === 1 ? '' : 'es'}</span></header><div class="nslots">`;
     ks.forEach((k, i) => { const L = by.get(k);
-      h += `<div class="nslot${i ? ' later' : ' first'}"><div class="nsh"><b>${i ? 'THEN' : 'NEXT'}</b><span class="nst">${hm(k)}</span><small>in ${mins(k - nowM)} · ${L.length} class${L.length === 1 ? '' : 'es'}</small></div><div class="ngrid">${grpHtml(L, 'slot')}</div></div>`; });
+      h += `<div class="nslot${i ? ' later' : ' first'}"><div class="nsh"><b>${i ? 'THEN' : 'NEXT'}</b><span class="nst">${hm(k)}</span><small>in ${mins(k - nowM)}${BIG && i ? '</small><small hidden>' : ''} · ${L.length} class${L.length === 1 ? '' : 'es'}</small></div><div class="ngrid">${grpHtml(L, 'slot')}</div></div>`; });
     return h + '</div></section>'; };
   if (!now.length && !next.length) { showBye(box); return; }
   const wN = now.length + 0.6 * groups(now).length, wX = next.length + 0.6 * groups(next).length;
@@ -1432,11 +1450,20 @@ function renderNow(box, vis0, nowM) {
   else if (!next.length) inner = panel('NOW', now, true).replace('class="npan pnow"', 'class="npan pnow solo"');
   else inner = panel('NOW', now, true).replace('class="npan pnow"', `class="npan pnow" style="flex:${Math.max(0.55, Math.min(1.1, wN / wX)).toFixed(2)} 1 0"`) + slotPanel(next).replace('class="npan pnext slots"', 'class="npan pnext slots" style="flex:1.25 1 0"');
   box.innerHTML = `<div class="nowwrap${!now.length ? ' col' : ''}">${inner}</div>`;
-  const clipped = p => [].some.call(p.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) ||
-    [].some.call(p.querySelectorAll('.nr > span'), c => c.scrollWidth > c.clientWidth + 1) ||
+  const clipped = p => [].some.call(p.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1 || (BIG && g.scrollWidth > g.clientWidth + 1)) ||
+    [].some.call(p.querySelectorAll(BIG ? '.nr > span:not(.nroom)' : '.nr > span'), c => c.scrollWidth > c.clientWidth + 1) ||
     [].some.call(p.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 1);
+  const fitBig = p => { /* largest size (0.45-1.9) at which nothing is cut off; the glow around the room pill is not text, so it is not measured */
+    let lo = 0.45, hi = 1.9; const set = f => p.style.setProperty('--fit', f.toFixed(3));
+    set(hi); if (!clipped(p)) return hi;
+    for (let q = 0; q < 7; q++) { const m = (lo + hi) / 2; set(m); if (clipped(p)) hi = m; else lo = m; }
+    set(lo); return lo; };
+  const fitBest = p => { /* two-line rows or one-line rows, whichever gives the larger text */
+    p.classList.remove('one'); const a = fitBig(p); p.classList.add('one'); const b = fitBig(p);
+    if (b > a * 1.03) return b; p.classList.remove('one'); p.style.setProperty('--fit', a.toFixed(3)); return a; };
   const fitOne = p => { let f = 1.12; p.style.setProperty('--fit', f.toFixed(2)); for (let q = 0; q < 30 && f > 0.45 && clipped(p); q++) { f -= 0.05; p.style.setProperty('--fit', f.toFixed(2)); } return f; };
   box.querySelectorAll('.npan').forEach(p => {
+    if (BIG) { p.classList.remove('two'); if (p.classList.contains('slots')) p.querySelectorAll('.nslot').forEach(fitBest); else if (fitBest(p) < 1 && p.querySelectorAll('.ng').length > 1 && p.clientWidth > window.innerWidth * 0.55) { const f1 = fitBest(p); p.classList.add('two'); if (fitBest(p) < f1) { p.classList.remove('two'); fitBest(p); } } return; }
     if (p.classList.contains('slots')) { fitOne(p); return; }
     p.classList.remove('two'); const wide = p.clientWidth > window.innerWidth * 0.55, many = p.querySelectorAll('.ng').length > 1;
     if (wide && many) { p.classList.add('two'); const f2 = fitOne(p); if (f2 < 0.8) { p.classList.remove('two'); const f1 = fitOne(p); if (f1 < f2) { p.classList.add('two'); fitOne(p); } } }
