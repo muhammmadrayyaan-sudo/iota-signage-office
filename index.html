@@ -726,7 +726,7 @@ body.clean #stage{background:#FBF3F4}
 body.clean .banner,body.clean #prayerStrip,body.clean #legend,body.clean .ttl,body.clean .bgfx{display:none!important}
 body.clean header.top{height:13vh;border-bottom:0;padding:0 2.9vw}
 body.clean .logoimg{height:9vh}
-body.clean .clk{display:flex;flex-direction:row-reverse;align-items:baseline;gap:1.9vw}
+body.clean .clk{display:flex;flex-direction:row-reverse;align-items:baseline}body.clean #date{margin:0 1.9vw 0 0!important}
 body.clean #clock{font-size:7vh;font-weight:800;color:#4A0D1A}
 body.clean #date{font-size:3vh;font-weight:600;color:#75525A;margin:0;white-space:nowrap}
 body.clean #gridWrap{margin:0!important;padding:0!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
@@ -739,7 +739,7 @@ body:not(.clean) #cnPr{display:none}
 .cn.idle{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.cn.only{grid-template-columns:minmax(0,1fr)}
 .cn section{--fit:1;min-width:0;min-height:0;border-radius:2.6vh;padding:2.6vh 2.1vw 1.4vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
 .cnNow{background:#fff}.cnNext{background:#7A1226;color:#fff}
-.cn .cn-hd{display:flex;align-items:baseline;justify-content:space-between;gap:1vw;padding-bottom:1.7vh;white-space:nowrap;flex:none}
+.cn .cn-hd{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:1.7vh;white-space:nowrap;flex:none}
 .cn .cn-hd b{font:800 4.3vh/1.05 var(--display)}.cnNow .cn-hd b{color:#A8172F}
 .cn .cn-hd span{font-size:2.6vh;font-weight:600;color:#75525A}.cnNext .cn-hd span{color:#F3CFD6}
 .cn .cn-rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
@@ -751,29 +751,49 @@ body:not(.clean) #cnPr{display:none}
 .cn .cn-who em{font-style:normal;font-weight:800;color:#4A0D1A}.cnNext .cn-who em{color:#fff}
 .cn .cn-who em.x{color:#B3132B}.cnNext .cn-who em.x{color:#FFD98A}
 .cnNow .cn-r{flex:1 1 0;display:grid;grid-template-columns:var(--rw,12vw) minmax(0,1fr) auto;align-items:center;gap:1.5vw}
-.cnNow .cn-md{display:flex;flex-direction:column;gap:calc(.9vh*var(--fit));min-width:0}
-.cnNow .cn-ln{display:flex;align-items:center;gap:1vw;min-width:0}
+.cnNow .cn-md{display:flex;flex-direction:column;min-width:0}.cnNow .cn-md>*+*{margin-top:calc(.9vh*var(--fit))}
+.cnNow .cn-ln{display:flex;align-items:center;min-width:0}.cnNow .cn-ln>*+*{margin-left:1vw}
 .cnNow .cn-end{text-align:right;white-space:nowrap}
 .cnNow .cn-end b{display:block;font:800 calc(4.3vh*var(--fit))/1.05 var(--display);font-variant-numeric:tabular-nums}
 .cnNow .cn-end small{font-size:calc(2.3vh*var(--fit));font-weight:600;color:#75525A}
-.cnNext .cn-r{padding:calc(1.9vh*var(--fit)) 0;display:flex;flex-direction:column;gap:calc(1vh*var(--fit))}
-.cnNext .cn-ln{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+.cnNext .cn-r{padding:calc(1.9vh*var(--fit)) 0;display:flex;flex-direction:column}.cnNext .cn-r>*+*{margin-top:calc(1vh*var(--fit))}
+.cnNext .cn-ln{display:flex;align-items:center;justify-content:space-between}.cnNext .cn-ln>*+*{margin-left:1vw}
 .cnNext .cn-rm{font-size:calc(5vh*var(--fit))}.cnNext .cn-sj{font-size:calc(3.7vh*var(--fit))}.cnNext .cn-who{font-size:calc(2.6vh*var(--fit))}
-.cn.idle .cnNext .cn-rows.a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.4vw;align-content:start}
-.cnNext .cn-rows.a{flex:0 1 auto}.cnNext .cn-r{flex:none}
+.cn.idle .cnNext.two .cn-rows.a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.4vw;grid-auto-rows:minmax(0,1fr)}
+.cnNext .cn-rows.a{flex:1 1 auto}.cnNext .cn-r{flex:1 1 0;justify-content:center}.cnNext.many .cn-r{align-content:center}
 .cn.busy{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 .cnNext.many .cn-r{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;column-gap:.8vw;row-gap:calc(.7vh*var(--fit));padding:calc(1.2vh*var(--fit)) 0}
 .cnNext.many .cn-ln,.cnNext.many .cn-tx{display:contents}.cnNext.many .cn-sec{grid-column:1;grid-row:1}.cnNext.many .cn-rm{grid-column:3;grid-row:1 / span 2}
 .cnNext.many .cn-sj{grid-column:2;grid-row:1;font-size:calc(3.4vh*var(--fit));white-space:nowrap}.cnNext.many .cn-who{grid-column:1 / span 2;grid-row:2;font-size:calc(2.7vh*var(--fit))}
 .cn .cn-rm.cn-long{font-size:calc(3.9vh*var(--fit));letter-spacing:-.01em}.cnNext .cn-r{min-width:0}
-.cn-tx{display:flex;flex-direction:column;gap:calc(.7vh*var(--fit));min-width:0}.cnNow .cn-sj{white-space:nowrap}
+.cn-tx{display:flex;flex-direction:column;min-width:0}.cn-tx>*+*{margin-top:calc(.7vh*var(--fit))}.cnNext.many .cn-r *{margin:0}.cnNow .cn-sj{white-space:nowrap}
 .cnThen{margin-top:auto;flex:none;border-top:.2vh solid #9C3A4C;padding:1.6vh 0 .8vh;font-size:2.5vh;font-weight:600;color:#F3CFD6}
-.cnThen div{display:flex;justify-content:space-between;gap:1vw;line-height:1.5}.cnThen div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnThen div span:last-child{white-space:nowrap}
+.cnThen div{display:flex;justify-content:space-between;line-height:1.5}.cnThen div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnThen div span:last-child{white-space:nowrap}
 .cnThen div.t{color:#fff;font-weight:800}
-.cnBig{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
-.cnBig b{font:800 6vh/1.05 var(--display)}.cnBig span{font-size:3.2vh;line-height:1.3;font-weight:600;color:#75525A}
+.cnBig{flex:1;display:flex;flex-direction:column;justify-content:center}.cnBig>*+*{margin-top:1.6vh}
+.cnBig b{font:800 6vh/1.05 var(--display)}.cnBig u{text-decoration:none}.cnBig span{font-size:3.2vh;line-height:1.3;font-weight:600;color:#75525A}
 .cnBrk{flex:none;background:#F6E3E6;color:#8B1023;border-radius:1.4vh;padding:1.1vh 1.2vw;margin-bottom:1.6vh;font-size:2.6vh;font-weight:700;display:flex;justify-content:space-between}
 .cnNext .cn-sec{background:#fff;color:var(--c)}
+/* motion: only transform and opacity, so the TV never has to redraw text; it all stops while slides are showing */
+.cn-r{position:relative}.cnNow small[data-end]{display:inline-block;min-width:7.4em}
+.cnNow .cn-r:before,.cnNext .cn-r:before{content:"";position:absolute;top:.5vh;bottom:.8vh;left:-1vw;right:-1vw;border-radius:1.4vh;background:#FBE6EA;opacity:0;transition:opacity .7s;z-index:-1}
+.cnNext .cn-r:before{background:#94263B;top:.4vh;bottom:.4vh}
+.cn section{position:relative;z-index:0}.cn .cn-rows{overflow:visible}
+.cn-r.lit:before{opacity:1}.cn-rm{transition:transform .7s;transform-origin:0 50%}.cnNext .cn-rm{transform-origin:100% 50%}.cn-r.lit .cn-rm{transform:scale(1.07)}
+.cn-bar{position:absolute;left:0;right:0;bottom:0;height:.45vh;overflow:hidden;border-radius:.3vh}.cn-bar i{display:block;height:100%;background:#C2243F;transform-origin:0 0;transition:transform 1.2s}
+.cnDot{display:inline-block;width:2vh;height:2vh;border-radius:50%;background:#C2243F;margin-left:1vw;position:relative;top:-.4vh}
+.cnDot:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;background:#C2243F;animation:cnPing 2.4s ease-out infinite;will-change:transform,opacity}
+@keyframes cnPing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.7);opacity:0}}
+.cnOrbs{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:-2}.cnOrb{position:absolute;border-radius:50%;background:#86203A;will-change:transform}
+.cnOrb.o1{width:62vh;height:62vh;right:-24vh;top:-20vh;animation:cnD1 26s ease-in-out infinite alternate}
+.cnOrb.o2{width:46vh;height:46vh;left:-18vh;bottom:-16vh;animation:cnD2 34s ease-in-out infinite alternate}
+@keyframes cnD1{to{transform:translate(-16vh,22vh)}}@keyframes cnD2{to{transform:translate(20vh,-18vh)}}
+.cn.fresh .cn-r,.cn.fresh .cnBig{animation:cnIn .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes cnIn{from{transform:translateY(4vh);opacity:0}}
+.cnLogo{height:21vh;align-self:flex-start;margin-bottom:3vh;animation:cnFloat 6s ease-in-out infinite alternate;will-change:transform}
+@keyframes cnFloat{to{transform:translateY(-1.6vh)}}
+.cnNow.few .cn-ln{flex-direction:column;align-items:flex-start}.cnNow.few .cn-ln>*+*{margin:calc(1.2vh*var(--fit)) 0 0}
+@media (prefers-reduced-motion:reduce){.cn *,.cn *:before,.cn *:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1708,6 +1728,9 @@ function cnFoot(now, breaks) {
   const ft = $('#foot'); ft.style.setProperty('--ff', '1'); setTimeout(() => { const nt = $('#footNote'); for (let f = 1; f > .7 && nt.scrollWidth > nt.clientWidth; ) { f -= .04; ft.style.setProperty('--ff', f.toFixed(2)); } }, 0); /* the note is never cut off */
   el.innerHTML = `<b>${esc(x.p.name)} ${fmt12(x.p.time)}</b>${x.p.jam ? `, jamat ${fmt12(x.p.jam.time)}` : ''}${pl ? ', ' + esc(pl) : ''}`;
 }
+/* a soft light walks from class to class every 4 s */
+if (BIG) setInterval(() => { if (document.hidden || document.body.classList.contains('intervis')) return; const L = document.querySelectorAll('.cn .cn-r'); if (L.length < 2) return;
+  let k = [].findIndex.call(L, e => e.classList.contains('lit')); if (k > -1) L[k].classList.remove('lit'); L[(k + 1) % L.length].classList.add('lit'); }, 4000);
 function renderClean(box, nowM) {
   box.classList.remove('board', 'nowv');
   const rows = ROWS(), hm = m => { const h = Math.floor(m / 60) % 24; return ((h + 11) % 12 + 1) + ':' + String(m % 60).padStart(2, '0'); };
@@ -1728,6 +1751,12 @@ function renderClean(box, nowM) {
   if (!now.length && !fut.length) { showBye(box); return; }
   const subj = r => { const n = String(subjName(r.subj) || '').trim(); return n.split(/\s*\/\s*/).map(p => CN_SUB[p.toLowerCase()] || p).join(' / '); };
   const EX = /mid|exam|test|quiz/i;
+  const brk0 = breaks.find(b => nowM >= b.rg[0] && nowM < b.rg[1]);
+  const live = () => { box.querySelectorAll('[data-end]').forEach(e => { e.textContent = mins(e.dataset.end - nowM) + ' left'; }); box.querySelectorAll('[data-in]').forEach(e => { e.textContent = 'in ' + mins(e.dataset.in - nowM); });
+    box.querySelectorAll('[data-a]').forEach(e => { e.style.transform = 'scaleX(' + Math.max(.01, Math.min(1, (nowM - e.dataset.a) / (e.dataset.b - e.dataset.a))).toFixed(3) + ')'; }); };
+  const key = [planKey, now.map(x => x.id + x.a).join(), fut.length, brk0 ? brk0.rg[0] : '', innerWidth, innerHeight, document.fonts ? document.fonts.status : '', JSON.stringify([rows, S.teachers, S.subjects, S.groups])].join('~');
+  if (box._cnKey === key && box.querySelector('.cn')) { live(); return; } /* nothing changed: no redraw */
+  box._cnKey = key;
   const cell = x => { const r = x.r, rf = roomFrom(r), sj = subj(r), info0 = info(r);
     let n = String(r.note || '').replace(/\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}/, '').trim(); if (rf) n = n.replace(ROOM_RX, '').trim();
     let th = String(teachName(r.teacher) || ''); if (th && !/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s/i.test(th) && !/^[A-Z]{1,3}$/.test(th)) th = 'Sir ' + th;
@@ -1740,28 +1769,32 @@ function renderClean(box, nowM) {
   const nRooms = new Set(now.flatMap(x => x.rooms)).size;
   let h = '';
   if (now.length) {
-    h += `<section class="cnNow"><div class="cn-hd"><b>Now</b><span>${nRooms} room${nRooms === 1 ? '' : 's'} in use</span></div>` +
+    h += `<section class="cnNow${now.length < 3 ? ' few' : ''}"><div class="cn-hd"><b>Now<i class="cnDot"></i></b><span>${nRooms} room${nRooms === 1 ? '' : 's'} in use</span></div>` +
       (brk && brk.rg[1] - brk.rg[0] <= 45 ? `<div class="cnBrk"><span>${esc(brName(brk))}${brJam(brk) ? ', ' + esc(brJam(brk)) : ''}</span><span>till ${hm(brk.rg[1])}</span></div>` : '') + '<div class="cn-rows">' +
-      now.map(x => { const c = cell(x); return `<div class="cn-r"><div class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</div><div class="cn-md"><div class="cn-ln">${c.sec}<span class="cn-sj">${c.sj}</span></div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div><div class="cn-end"><b>till ${hm(x.b)}</b><small>${mins(x.b - nowM)} left</small></div></div>`; }).join('') + '</div></section>';
-  } else h += `<section class="cnNow"><div class="cn-hd"><b>Now</b></div><div class="cnBig">` + (brk ? `<b>${esc(brName(brk))}</b><span>${brJam(brk) ? esc(brJam(brk)) + '<br>' : ''}Classes start at ${hm(fut[0].a)}, in ${mins(fut[0].a - nowM)}</span>` : `<b>No class right now</b><span>Classes start at ${hm(fut[0].a)}, in ${mins(fut[0].a - nowM)}</span>`) + '</div></section>';
+      now.map((x, i) => { const c = cell(x); return `<div class="cn-r" style="--i:${i}"><div class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</div><div class="cn-md"><div class="cn-ln">${c.sec}<span class="cn-sj">${c.sj}</span></div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div><div class="cn-end"><b>till ${hm(x.b)}</b><small data-end="${x.b}"></small></div><span class="cn-bar"><i data-a="${x.a}" data-b="${x.b}"></i></span></div>`; }).join('') + '</div></section>';
+  } else h += `<section class="cnNow"><div class="cnBig"><img class="cnLogo" src="logo-big.png" alt="IOTA WORLD">` + (brk ? `<b>${esc(brName(brk))}</b><span>${brJam(brk) ? esc(brJam(brk)) + '<br>' : ''}Classes start at ${hm(fut[0].a)}, <u data-in="${fut[0].a}"></u></span>` : `<b>No class right now</b><span>Classes start at ${hm(fut[0].a)}, <u data-in="${fut[0].a}"></u></span>`) + '</div></section>';
   if (fut.length) {
     const t1 = fut[0].a, first = fut.filter(x => x.a === t1).sort(byRoom), t2 = (fut.find(x => x.a > t1) || {}).a, then = t2 ? fut.filter(x => x.a === t2).sort(byRoom) : [];
     const mid = breaks.find(b => b.rg[0] > nowM && b.rg[0] > t1 && (!t2 || b.rg[0] <= t2));
-    h += `<section class="cnNext${first.length > (now.length ? 3 : 6) ? ' many' : ''}"><div class="cn-hd"><b>Next, ${hm(t1)}</b><span>in ${mins(t1 - nowM)}</span></div><div class="cn-rows a">` +
-      first.map(x => { const c = cell(x); return `<div class="cn-r"><div class="cn-ln">${c.sec}<span class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</span></div><div class="cn-tx"><div class="cn-sj">${c.sj}</div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div></div>`; }).join('') + '</div><div class="cnThen">' +
+    h += `<section class="cnNext${now.length ? (first.length > 3 ? ' many' : '') : first.length > 3 ? ' two' : ''}"><div class="cn-hd"><b>Next, ${hm(t1)}</b><span data-in="${t1}"></span></div><i class="cnOrbs"><i class="cnOrb o1"></i><i class="cnOrb o2"></i></i><div class="cn-rows a">` +
+      first.map((x, i) => { const c = cell(x); return `<div class="cn-r" style="--i:${now.length + i}"><div class="cn-ln">${c.sec}<span class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</span></div><div class="cn-tx"><div class="cn-sj">${c.sj}</div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div></div>`; }).join('') + '</div><div class="cnThen">' +
       (mid ? `<div><span>${hm(mid.rg[0])}, ${esc(brName(mid))}</span><span>${esc((brJam(mid).match(/\d{1,2}:\d{2}[^,]*/) || [''])[0] && 'jamat ' + brJam(mid).match(/\d{1,2}:\d{2}[^,]*/)[0])}</span></div>` : '') +
       (then.length ? `<div class="t"><span>Then, ${hm(t2)}</span><span>${then.length} class${then.length === 1 ? '' : 'es'}</span></div>` + then.map(x => { const c = cell(x); return `<div class="d"><span>${esc(x.r.sec || '')}, ${c.sj}${c.exam ? ' exam' : ''}</span><span>${c.rm}</span></div>`; }).join('') : (mid ? '' : '<div><span>Last classes of the day</span><span></span></div>')) + '</div></section>';
   }
-  box.innerHTML = `<div class="cn${now.length ? (/ many"/.test(h) ? ' busy' : '') : ' idle'}${fut.length ? '' : ' only'}">${h}</div>`;
-  /* largest text at which nothing is cut off */
+  box.innerHTML = `<div class="cn fresh${now.length ? (/ many"/.test(h) ? ' busy' : '') : ' idle'}${fut.length ? '' : ' only'}">${h}</div>`;
+  live();
+  /* largest text at which nothing is cut off; few classes = bigger text */
   const over = e => e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 1;
-  const bad = p => [].some.call(p.querySelectorAll('.cn-rows,.cn-tx,.cn-ln,.cnNext.many .cn-r,.cnNext.many .cn-sj'), over) || [].some.call(p.querySelectorAll('.cnNow .cn-r'), e => Math.max(...[].map.call(e.children, c => c.offsetHeight)) > e.clientHeight * .86) || p.scrollHeight > p.clientHeight + 1;
-  const fit = (p, lo0) => { let lo = lo0, hi = 1.25; const set = f => { p.style.setProperty('--fit', f.toFixed(3));
+  const bad = p => [].some.call(p.querySelectorAll('.cn-tx,.cnNow .cn-ln,.cnNext:not(.many) .cn-ln,.cnNext.many .cn-sj'), over) || [].some.call(p.querySelectorAll('.cnNow .cn-r'), e => Math.max(...[].map.call(e.children, c => c.offsetHeight)) > e.clientHeight * .81) || [].some.call(p.querySelectorAll('.cnNext.many .cn-r'), e => { const w = e.querySelector('.cn-who'); return e.querySelector('.cn-sec').offsetHeight + (w ? w.offsetHeight : 0) > e.clientHeight * .8 || e.querySelector('.cn-rm').offsetLeft + e.querySelector('.cn-rm').offsetWidth > e.clientWidth + 2; }) || [].some.call(p.querySelectorAll('.cnNext:not(.many) .cn-r'), e => [].reduce.call(e.children, (n, c) => n + c.offsetHeight, 0) > e.clientHeight * .84) || [].some.call(p.querySelectorAll('.cn-r'), e => e.offsetTop + e.offsetHeight > e.parentNode.offsetTop + e.parentNode.offsetHeight + 3);
+  const fit = (p, lo0, hi) => { let lo = lo0; const set = f => { p.style.setProperty('--fit', f.toFixed(3));
       if (p.classList.contains('cnNow')) { p.style.setProperty('--rw', 'max-content'); const w = Math.max(0, ...[].map.call(p.querySelectorAll('.cn-rm'), e => e.getBoundingClientRect().width)); p.style.setProperty('--rw', Math.ceil(w) + 1 + 'px'); } };
     set(hi); if (!bad(p)) return hi; for (let q = 0; q < 7; q++) { const m = (lo + hi) / 2; set(m); if (bad(p)) hi = m; else lo = m; } set(lo); return lo; };
   const n1 = box.querySelector('.cnNow'), n2 = box.querySelector('.cnNext');
-  if (n1 && now.length) fit(n1, 0.35);
-  if (n2 && fit(n2, 0.35) < 0.8) { n2.querySelectorAll('.cnThen .d').forEach(e => e.remove()); fit(n2, 0.35); } /* busy day: the next slot comes first, the one after it becomes one line */
+  const top = k => k <= 1 ? 1.8 : k === 2 ? 1.6 : k === 3 ? 1.4 : 1.25;
+  if (n1 && now.length) fit(n1, 0.35, top(now.length));
+  const nN = box.querySelectorAll('.cnNext .cn-r').length;
+  if (n2 && fit(n2, 0.35, top(nN)) < (now.length ? 0.8 : 1)) { n2.querySelectorAll('.cnThen .d').forEach(e => e.remove()); fit(n2, 0.35, 1.25); } /* busy day: the next slot comes first, the one after it becomes one line */
+  const cn = box.querySelector('.cn'); cn.classList.add('fresh'); clearTimeout(box._cnF); box._cnF = setTimeout(() => cn.classList.remove('fresh'), 2500); /* entrance, only when the classes change */
 }
 function renderGrid() {
   const box = $('#gridWrap'), d = new Date(), nowM = d.getHours() * 60 + d.getMinutes();
