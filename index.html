@@ -720,6 +720,59 @@ body.big .nslot.first,body.big .nslot.later{flex:1 1 0}
 #inter.cut,#inter.cut .slide{transition:none}
 body.big .ngh{font-size:calc(2.5vh*var(--fit,1))!important;padding:.3em .6em!important}
 body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!important}body.big .nsh small{font-size:1.9vh!important}
+/* ===== 31 Dec: clean Now / Next look, IW admin only (body.clean) ===== */
+body.clean{background:#F3F4F6}
+body.clean #stage{background:#F3F4F6}
+body.clean .banner,body.clean #prayerStrip,body.clean #legend,body.clean .ttl,body.clean .bgfx{display:none!important}
+body.clean header.top{height:13vh;border-bottom:0;padding:0 2.9vw}
+body.clean .logoimg{height:9vh}
+body.clean .clk{display:flex;flex-direction:row-reverse;align-items:baseline;gap:1.9vw}
+body.clean #clock{font-size:7vh;font-weight:800;color:#15171C}
+body.clean #date{font-size:3vh;font-weight:600;color:#565B66;margin:0;white-space:nowrap}
+body.clean #gridWrap{margin:0!important;padding:0!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+body.clean footer#foot{height:7.4vh;background:#A8172F;color:#fff;border:0;padding:0 2.9vw}
+body.clean #footNote,body.clean #cnPr{font:600 calc(2.6vh*var(--ff,1)) var(--body);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
+body.clean #cnPr{flex:none}body.clean #cnPr b{font-weight:800}
+body.clean #footNote{margin-left:auto;min-width:0}
+body:not(.clean) #cnPr{display:none}
+.cn{height:100%;box-sizing:border-box;padding:2.9vh 2.9vw;display:grid;grid-template-columns:minmax(0,1.87fr) minmax(0,1fr);gap:1.7vw;color:#15171C;font-family:var(--body)}
+.cn.idle{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.cn.only{grid-template-columns:minmax(0,1fr)}
+.cn section{--fit:1;min-width:0;min-height:0;border-radius:2.6vh;padding:2.6vh 2.1vw 1.4vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.cnNow{background:#fff}.cnNext{background:#1B1E26;color:#fff}
+.cn .cn-hd{display:flex;align-items:baseline;justify-content:space-between;gap:1vw;padding-bottom:1.7vh;white-space:nowrap;flex:none}
+.cn .cn-hd b{font:800 4.3vh/1.05 var(--display)}.cnNow .cn-hd b{color:#A8172F}
+.cn .cn-hd span{font-size:2.6vh;font-weight:600;color:#565B66}.cnNext .cn-hd span{color:#B9BECA}
+.cn .cn-rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.cn .cn-r{border-top:.2vh solid #E8EAEE;min-height:0}.cnNext .cn-r{border-color:#363B47}
+.cn .cn-rm{font:800 calc(6.3vh*var(--fit))/1.05 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.cn .cn-sec{background:var(--c);color:#fff;font:800 calc(3.1vh*var(--fit))/1 var(--display);padding:.27em .47em;border-radius:.3em;white-space:nowrap;flex:none}
+.cn .cn-sj{font:700 calc(4.1vh*var(--fit))/1.08 var(--display)}
+.cn .cn-who{font-size:calc(2.8vh*var(--fit));line-height:1.15;font-weight:600;color:#565B66}.cnNext .cn-who{color:#B9BECA}
+.cn .cn-who em{font-style:normal;font-weight:800;color:#15171C}.cnNext .cn-who em{color:#fff}
+.cn .cn-who em.x{color:#B3132B}.cnNext .cn-who em.x{color:#FF9CAB}
+.cnNow .cn-r{flex:1 1 0;display:grid;grid-template-columns:var(--rw,12vw) minmax(0,1fr) auto;align-items:center;gap:1.5vw}
+.cnNow .cn-md{display:flex;flex-direction:column;gap:calc(.9vh*var(--fit));min-width:0}
+.cnNow .cn-ln{display:flex;align-items:center;gap:1vw;min-width:0}
+.cnNow .cn-end{text-align:right;white-space:nowrap}
+.cnNow .cn-end b{display:block;font:800 calc(4.3vh*var(--fit))/1.05 var(--display);font-variant-numeric:tabular-nums}
+.cnNow .cn-end small{font-size:calc(2.3vh*var(--fit));font-weight:600;color:#565B66}
+.cnNext .cn-r{padding:calc(1.9vh*var(--fit)) 0;display:flex;flex-direction:column;gap:calc(1vh*var(--fit))}
+.cnNext .cn-ln{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+.cnNext .cn-rm{font-size:calc(5vh*var(--fit))}.cnNext .cn-sj{font-size:calc(3.7vh*var(--fit))}.cnNext .cn-who{font-size:calc(2.6vh*var(--fit))}
+.cn.idle .cnNext .cn-rows.a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.4vw;align-content:start}
+.cnNext .cn-rows.a{flex:0 1 auto}.cnNext .cn-r{flex:none}
+.cn.busy{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.cnNext.many .cn-r{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;column-gap:.8vw;row-gap:calc(.7vh*var(--fit));padding:calc(1.2vh*var(--fit)) 0}
+.cnNext.many .cn-ln,.cnNext.many .cn-tx{display:contents}.cnNext.many .cn-sec{grid-column:1;grid-row:1}.cnNext.many .cn-rm{grid-column:3;grid-row:1 / span 2}
+.cnNext.many .cn-sj{grid-column:2;grid-row:1;font-size:calc(3.4vh*var(--fit));white-space:nowrap}.cnNext.many .cn-who{grid-column:1 / span 2;grid-row:2;font-size:calc(2.7vh*var(--fit))}
+.cn .cn-rm.cn-long{font-size:calc(3.9vh*var(--fit));letter-spacing:-.01em}.cnNext .cn-r{min-width:0}
+.cn-tx{display:flex;flex-direction:column;gap:calc(.7vh*var(--fit));min-width:0}.cnNow .cn-sj{white-space:nowrap}
+.cnThen{margin-top:auto;flex:none;border-top:.2vh solid #363B47;padding:1.6vh 0 .8vh;font-size:2.5vh;font-weight:600;color:#B9BECA}
+.cnThen div{display:flex;justify-content:space-between;gap:1vw;line-height:1.5}.cnThen div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnThen div span:last-child{white-space:nowrap}
+.cnThen div.t{color:#fff;font-weight:800}
+.cnBig{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.cnBig b{font:800 6vh/1.05 var(--display)}.cnBig span{font-size:3.2vh;line-height:1.3;font-weight:600;color:#565B66}
+.cnBrk{flex:none;background:#F6E3E6;color:#8B1023;border-radius:1.4vh;padding:1.1vh 1.2vw;margin-bottom:1.6vh;font-size:2.6vh;font-weight:700;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -742,7 +795,7 @@ body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!impor
     <div id="gridWrap"></div>
   </main>
   <div id="prayerStrip"></div>
-  <footer id="foot"><span id="footNote"></span><span id="legend"></span></footer>
+  <footer id="foot"><span id="cnPr"></span><span id="footNote"></span><span id="legend"></span></footer>
 </div>
 
 <!-- prayer reminder overlay -->
@@ -989,6 +1042,7 @@ const IS_OFFICE_SITE = OFFICE_WORDS.some(w => location.hostname.indexOf(w) > -1)
 const SYNC = { owner: 'muhammmadrayyaan-sudo', repo: IS_CAMPUS2 ? 'Iota-signage-campus-2' : IS_OFFICE_SITE ? 'iota-signage-office' : 'iota-signage', branch: 'data', file: 'signage-data.json' };
 const SLIDES_ONLY = IS_OFFICE_SITE;
 const BIG = IS_OFFICE_SITE && !IS_CAMPUS2; /* IW admin only */
+if (BIG) document.body.classList.add('clean'); /* 31 Dec */
 if (!window.structuredClone) window.structuredClone = o => JSON.parse(JSON.stringify(o));
 window.__isAdmin = /[?&]admin\b/.test(location.search);
 window.__safeReload = function (why) { /* reload only if the site is reachable and we have not just reloaded (prevents loops and blank error pages) */
@@ -1634,6 +1688,80 @@ function renderByClass(box, vis0, nowM) {
   for (let k = 0; k < 14 && fit > 0.6 && over(); k++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); }
   [].forEach.call(box.querySelectorAll('.gc.multi'), g => { let f = 0.85; g.style.setProperty('--fit', (fit * f).toFixed(2)); for (let q = 0; q < 12 && f > 0.4 && (g.scrollHeight > g.clientHeight + 1 || [].some.call(g.querySelectorAll(".card"), c => c.scrollHeight > c.clientHeight + 1)); q++) { f -= 0.05; g.style.setProperty('--fit', (fit * f).toFixed(2)); } });
 }
+/* 31 Dec: clean Now / Next look (IW admin only). Uses each class's own time, so a class that sits inside a
+   long exam (3:15 inside 1:40-4:40) is listed at its real start. One class across two rooms is one row. */
+const CN_SUB = { bot: 'Botany', botany: 'Botany', zoo: 'Zoology', bio: 'Biology', math: 'Maths', maths: 'Maths', mathematics: 'Maths', phy: 'Physics', phys: 'Physics', chem: 'Chemistry', eng: 'English', cs: 'Computer Science', pst: 'Pakistan Studies', isl: 'Islamiyat' };
+function cnDark(c) { /* group colour, darkened until white text on it is easy to read */
+  const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return '#565B66';
+  let v = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16));
+  const L = () => { const l = v.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
+  const mx = Math.max(...v); v = v.map(x => mx - (mx - x) * 1.25).map(x => Math.max(0, x)); /* keep it lively */
+  while (1.05 / (L() + .05) < 4.8) v = v.map(x => x * .96);
+  return 'rgb(' + v.map(Math.round).join(',') + ')';
+}
+function cnFoot(now, breaks) {
+  const nm = now.getHours() * 60 + now.getMinutes(), el = $('#cnPr'); if (!el) return;
+  const list = PR(now).filter(p => p.enabled && /^\d\d:\d\d$/.test(p.time)).map(p => ({ p, last: Math.max(toM(p.time), p.jam ? toM(p.jam.time) : 0) })).sort((a, b) => a.last - b.last);
+  const x = list.find(q => q.last >= nm); if (!x) { el.textContent = ''; return; }
+  const br = breaks.find(b => new RegExp(x.p.name, 'i').test(b.note || '')), pl = br && (String(br.note).match(/jamat[^,]*,\s*(.+)$/i) || [])[1];
+  const ft = $('#foot'); ft.style.setProperty('--ff', '1'); setTimeout(() => { const nt = $('#footNote'); for (let f = 1; f > .7 && nt.scrollWidth > nt.clientWidth; ) { f -= .04; ft.style.setProperty('--ff', f.toFixed(2)); } }, 0); /* the note is never cut off */
+  el.innerHTML = `<b>${esc(x.p.name)} ${fmt12(x.p.time)}</b>${x.p.jam ? `, jamat ${fmt12(x.p.jam.time)}` : ''}${pl ? ', ' + esc(pl) : ''}`;
+}
+function renderClean(box, nowM) {
+  box.classList.remove('board', 'nowv');
+  const rows = ROWS(), hm = m => { const h = Math.floor(m / 60) % 24; return ((h + 11) % 12 + 1) + ':' + String(m % 60).padStart(2, '0'); };
+  const mins = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
+  const breaks = rows.filter(r => r.kind === 'break').map(r => ({ note: r.note || '', rg: rangeOf(r.time) })).filter(b => b.rg);
+  cnFoot(new Date(), breaks);
+  /* same class, same time, several rooms = one row; the same class straight after itself = one longer row */
+  const low = x => String(x || '').trim().toLowerCase(), by = new Map();
+  rows.forEach(r => { if (r.kind === 'break') return; const tm = String(r.note || '').match(/\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}/), rg = (tm && rangeOf(tm[0])) || rangeOf(r.time); if (!rg) return;
+    const id = [r.sec, r.subj, r.teacher, r.note].map(low).join('|'), k = id + '|' + rg.join('-');
+    if (!by.has(k)) by.set(k, { r, id, a: rg[0], b: rg[1], rooms: [] });
+    String(r.room || '').split('+').map(x => x.trim()).filter(Boolean).forEach(x => { const o = by.get(k); if (!o.rooms.includes(x)) o.rooms.push(x); }); });
+  const runs = [];
+  [...by.values()].sort((x, y) => x.a - y.a).forEach(x => { x.rooms.sort((p, q) => p.localeCompare(q, 'en', { numeric: true }));
+    const p = runs.find(q => q.id === x.id && q.rooms.join() === x.rooms.join() && x.a >= q.b && x.a - q.b <= 45); if (p) p.b = x.b; else runs.push(x); });
+  const rk = x => /^R\d/i.test(x.rooms[0] || '') ? 0 : 1, byRoom = (x, y) => rk(x) - rk(y) || String(x.rooms[0]).localeCompare(String(y.rooms[0]), 'en', { numeric: true });
+  const now = runs.filter(x => nowM >= x.a && nowM < x.b).sort(byRoom), fut = runs.filter(x => x.a > nowM);
+  if (!now.length && !fut.length) { showBye(box); return; }
+  const subj = r => { const n = String(subjName(r.subj) || '').trim(); return n.split(/\s*\/\s*/).map(p => CN_SUB[p.toLowerCase()] || p).join(' / '); };
+  const EX = /mid|exam|test|quiz/i;
+  const cell = x => { const r = x.r, rf = roomFrom(r), sj = subj(r), info0 = info(r);
+    let n = String(r.note || '').replace(/\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}/, '').trim(); if (rf) n = n.replace(ROOM_RX, '').trim();
+    let th = String(teachName(r.teacher) || ''); if (th && !/^(sir|miss|ms\.?|mrs\.?|madam|dr\.?)\s/i.test(th) && !/^[A-Z]{1,3}$/.test(th)) th = 'Sir ' + th;
+    const nt = n && sj ? `<em${EX.test(n) ? ' class="x"' : ''}>${esc(n.replace(/^Mid Exam$/i, 'Mid exam'))}</em>` : '';
+    return { sj: esc(sj || n || 'Class'), sec: `<span class="cn-sec" style="--c:${cnDark(info0.color)}">${esc(String(r.sec || '').replace(/\s*\+\s*/g, ' + '))}</span>`,
+      who: [esc(th), nt, rf ? '<em class="x">Room change</em>' : ''].filter(Boolean).join(', '),
+      rm: (rf ? esc(rf) + ' → ' : '') + esc(x.rooms.join(', ')), exam: EX.test(n) }; };
+  const brName = b => (b.note.match(/^(.+?break)/i) || [, b.note])[1].replace(/break/i, 'break'), brJam = b => (b.note.match(/jamat.*$/i) || [''])[0];
+  const brk = breaks.find(b => nowM >= b.rg[0] && nowM < b.rg[1]);
+  const nRooms = new Set(now.flatMap(x => x.rooms)).size;
+  let h = '';
+  if (now.length) {
+    h += `<section class="cnNow"><div class="cn-hd"><b>Now</b><span>${nRooms} room${nRooms === 1 ? '' : 's'} in use</span></div>` +
+      (brk && brk.rg[1] - brk.rg[0] <= 45 ? `<div class="cnBrk"><span>${esc(brName(brk))}${brJam(brk) ? ', ' + esc(brJam(brk)) : ''}</span><span>till ${hm(brk.rg[1])}</span></div>` : '') + '<div class="cn-rows">' +
+      now.map(x => { const c = cell(x); return `<div class="cn-r"><div class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</div><div class="cn-md"><div class="cn-ln">${c.sec}<span class="cn-sj">${c.sj}</span></div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div><div class="cn-end"><b>till ${hm(x.b)}</b><small>${mins(x.b - nowM)} left</small></div></div>`; }).join('') + '</div></section>';
+  } else h += `<section class="cnNow"><div class="cn-hd"><b>Now</b></div><div class="cnBig">` + (brk ? `<b>${esc(brName(brk))}</b><span>${brJam(brk) ? esc(brJam(brk)) + '<br>' : ''}Classes start at ${hm(fut[0].a)}, in ${mins(fut[0].a - nowM)}</span>` : `<b>No class right now</b><span>Classes start at ${hm(fut[0].a)}, in ${mins(fut[0].a - nowM)}</span>`) + '</div></section>';
+  if (fut.length) {
+    const t1 = fut[0].a, first = fut.filter(x => x.a === t1).sort(byRoom), t2 = (fut.find(x => x.a > t1) || {}).a, then = t2 ? fut.filter(x => x.a === t2).sort(byRoom) : [];
+    const mid = breaks.find(b => b.rg[0] > nowM && b.rg[0] > t1 && (!t2 || b.rg[0] <= t2));
+    h += `<section class="cnNext${first.length > (now.length ? 3 : 6) ? ' many' : ''}"><div class="cn-hd"><b>Next, ${hm(t1)}</b><span>in ${mins(t1 - nowM)}</span></div><div class="cn-rows a">` +
+      first.map(x => { const c = cell(x); return `<div class="cn-r"><div class="cn-ln">${c.sec}<span class="cn-rm${c.rm.length > 9 ? ' cn-long' : ''}">${c.rm}</span></div><div class="cn-tx"><div class="cn-sj">${c.sj}</div>${c.who ? `<div class="cn-who">${c.who}</div>` : ''}</div></div>`; }).join('') + '</div><div class="cnThen">' +
+      (mid ? `<div><span>${hm(mid.rg[0])}, ${esc(brName(mid))}</span><span>${esc((brJam(mid).match(/\d{1,2}:\d{2}[^,]*/) || [''])[0] && 'jamat ' + brJam(mid).match(/\d{1,2}:\d{2}[^,]*/)[0])}</span></div>` : '') +
+      (then.length ? `<div class="t"><span>Then, ${hm(t2)}</span><span>${then.length} class${then.length === 1 ? '' : 'es'}</span></div>` + then.map(x => { const c = cell(x); return `<div class="d"><span>${esc(x.r.sec || '')}, ${c.sj}${c.exam ? ' exam' : ''}</span><span>${c.rm}</span></div>`; }).join('') : (mid ? '' : '<div><span>Last classes of the day</span><span></span></div>')) + '</div></section>';
+  }
+  box.innerHTML = `<div class="cn${now.length ? (/ many"/.test(h) ? ' busy' : '') : ' idle'}${fut.length ? '' : ' only'}">${h}</div>`;
+  /* largest text at which nothing is cut off */
+  const over = e => e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 1;
+  const bad = p => [].some.call(p.querySelectorAll('.cn-rows,.cn-tx,.cn-ln,.cnNext.many .cn-r,.cnNext.many .cn-sj'), over) || [].some.call(p.querySelectorAll('.cnNow .cn-r'), e => Math.max(...[].map.call(e.children, c => c.offsetHeight)) > e.clientHeight * .86) || p.scrollHeight > p.clientHeight + 1;
+  const fit = (p, lo0) => { let lo = lo0, hi = 1.25; const set = f => { p.style.setProperty('--fit', f.toFixed(3));
+      if (p.classList.contains('cnNow')) { p.style.setProperty('--rw', 'max-content'); const w = Math.max(0, ...[].map.call(p.querySelectorAll('.cn-rm'), e => e.getBoundingClientRect().width)); p.style.setProperty('--rw', Math.ceil(w) + 1 + 'px'); } };
+    set(hi); if (!bad(p)) return hi; for (let q = 0; q < 7; q++) { const m = (lo + hi) / 2; set(m); if (bad(p)) hi = m; else lo = m; } set(lo); return lo; };
+  const n1 = box.querySelector('.cnNow'), n2 = box.querySelector('.cnNext');
+  if (n1 && now.length) fit(n1, 0.35);
+  if (n2 && fit(n2, 0.35) < 0.8) { n2.querySelectorAll('.cnThen .d').forEach(e => e.remove()); fit(n2, 0.35); } /* busy day: the next slot comes first, the one after it becomes one line */
+}
 function renderGrid() {
   const box = $('#gridWrap'), d = new Date(), nowM = d.getHours() * 60 + d.getMinutes();
   if (IS_CAMPUS2 && !ADMIN && !pvDate) { const p0 = PLAN(); if (!p0 || planStale) { box.classList.remove('board'); box.classList.add('nowv'); box.innerHTML = `<div class="nowwrap col"><div class="nbreak"><b>Today’s master plan is not uploaded yet</b><span>It will appear here by itself as soon as it is uploaded</span></div></div>`; return; } } /* 21 Dec */
@@ -1642,6 +1770,7 @@ function renderGrid() {
   if (extra.length) floors.push({ name: 'Other', rooms: extra });
   const rooms = floors.flatMap(f => f.rooms), items = buildItems();
   if (!items.length || !rooms.length) { box.innerHTML = '<div class="empty">No timetable rows yet – open Settings → Edit timetable.</div>'; return; }
+  if (BIG && S.layout !== 'grid' && S.layout !== 'room') { renderClean(box, nowM); return; }
   let cut = items.findIndex(it => !(it.range && nowM >= it.range[1])); if (cut < 0) cut = items.length;
   let nCls = items.slice(cut).filter(it => it.kind !== 'break').length, from = cut;
   while (from > 0 && nCls < 4) { from--; if (items[from].kind !== 'break') nCls++; }
