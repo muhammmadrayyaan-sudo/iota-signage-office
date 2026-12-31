@@ -721,41 +721,41 @@ body.big .nslot.first,body.big .nslot.later{flex:1 1 0}
 body.big .ngh{font-size:calc(2.5vh*var(--fit,1))!important;padding:.3em .6em!important}
 body.big .nsh b{font-size:2vh!important}body.big .nsh .nst{font-size:3.6vh!important}body.big .nsh small{font-size:1.9vh!important}
 /* ===== 31 Dec: clean Now / Next look, IW admin only (body.clean) ===== */
-body.clean{background:#F3F4F6}
-body.clean #stage{background:#F3F4F6}
+body.clean{background:#FBF3F4}
+body.clean #stage{background:#FBF3F4}
 body.clean .banner,body.clean #prayerStrip,body.clean #legend,body.clean .ttl,body.clean .bgfx{display:none!important}
 body.clean header.top{height:13vh;border-bottom:0;padding:0 2.9vw}
 body.clean .logoimg{height:9vh}
 body.clean .clk{display:flex;flex-direction:row-reverse;align-items:baseline;gap:1.9vw}
-body.clean #clock{font-size:7vh;font-weight:800;color:#15171C}
-body.clean #date{font-size:3vh;font-weight:600;color:#565B66;margin:0;white-space:nowrap}
+body.clean #clock{font-size:7vh;font-weight:800;color:#4A0D1A}
+body.clean #date{font-size:3vh;font-weight:600;color:#75525A;margin:0;white-space:nowrap}
 body.clean #gridWrap{margin:0!important;padding:0!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 body.clean footer#foot{height:7.4vh;background:#A8172F;color:#fff;border:0;padding:0 2.9vw}
 body.clean #footNote,body.clean #cnPr{font:600 calc(2.6vh*var(--ff,1)) var(--body);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
 body.clean #cnPr{flex:none}body.clean #cnPr b{font-weight:800}
 body.clean #footNote{margin-left:auto;min-width:0}
 body:not(.clean) #cnPr{display:none}
-.cn{height:100%;box-sizing:border-box;padding:2.9vh 2.9vw;display:grid;grid-template-columns:minmax(0,1.87fr) minmax(0,1fr);gap:1.7vw;color:#15171C;font-family:var(--body)}
+.cn{height:100%;box-sizing:border-box;padding:2.9vh 2.9vw;display:grid;grid-template-columns:minmax(0,1.87fr) minmax(0,1fr);gap:1.7vw;color:#4A0D1A;font-family:var(--body)}
 .cn.idle{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.cn.only{grid-template-columns:minmax(0,1fr)}
 .cn section{--fit:1;min-width:0;min-height:0;border-radius:2.6vh;padding:2.6vh 2.1vw 1.4vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
-.cnNow{background:#fff}.cnNext{background:#1B1E26;color:#fff}
+.cnNow{background:#fff}.cnNext{background:#7A1226;color:#fff}
 .cn .cn-hd{display:flex;align-items:baseline;justify-content:space-between;gap:1vw;padding-bottom:1.7vh;white-space:nowrap;flex:none}
 .cn .cn-hd b{font:800 4.3vh/1.05 var(--display)}.cnNow .cn-hd b{color:#A8172F}
-.cn .cn-hd span{font-size:2.6vh;font-weight:600;color:#565B66}.cnNext .cn-hd span{color:#B9BECA}
+.cn .cn-hd span{font-size:2.6vh;font-weight:600;color:#75525A}.cnNext .cn-hd span{color:#F3CFD6}
 .cn .cn-rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-.cn .cn-r{border-top:.2vh solid #E8EAEE;min-height:0}.cnNext .cn-r{border-color:#363B47}
+.cn .cn-r{border-top:.2vh solid #F0E1E4;min-height:0}.cnNext .cn-r{border-color:#9C3A4C}
 .cn .cn-rm{font:800 calc(6.3vh*var(--fit))/1.05 var(--display);letter-spacing:-.03em;white-space:nowrap}
 .cn .cn-sec{background:var(--c);color:#fff;font:800 calc(3.1vh*var(--fit))/1 var(--display);padding:.27em .47em;border-radius:.3em;white-space:nowrap;flex:none}
 .cn .cn-sj{font:700 calc(4.1vh*var(--fit))/1.08 var(--display)}
-.cn .cn-who{font-size:calc(2.8vh*var(--fit));line-height:1.15;font-weight:600;color:#565B66}.cnNext .cn-who{color:#B9BECA}
-.cn .cn-who em{font-style:normal;font-weight:800;color:#15171C}.cnNext .cn-who em{color:#fff}
-.cn .cn-who em.x{color:#B3132B}.cnNext .cn-who em.x{color:#FF9CAB}
+.cn .cn-who{font-size:calc(2.8vh*var(--fit));line-height:1.15;font-weight:600;color:#75525A}.cnNext .cn-who{color:#F3CFD6}
+.cn .cn-who em{font-style:normal;font-weight:800;color:#4A0D1A}.cnNext .cn-who em{color:#fff}
+.cn .cn-who em.x{color:#B3132B}.cnNext .cn-who em.x{color:#FFD98A}
 .cnNow .cn-r{flex:1 1 0;display:grid;grid-template-columns:var(--rw,12vw) minmax(0,1fr) auto;align-items:center;gap:1.5vw}
 .cnNow .cn-md{display:flex;flex-direction:column;gap:calc(.9vh*var(--fit));min-width:0}
 .cnNow .cn-ln{display:flex;align-items:center;gap:1vw;min-width:0}
 .cnNow .cn-end{text-align:right;white-space:nowrap}
 .cnNow .cn-end b{display:block;font:800 calc(4.3vh*var(--fit))/1.05 var(--display);font-variant-numeric:tabular-nums}
-.cnNow .cn-end small{font-size:calc(2.3vh*var(--fit));font-weight:600;color:#565B66}
+.cnNow .cn-end small{font-size:calc(2.3vh*var(--fit));font-weight:600;color:#75525A}
 .cnNext .cn-r{padding:calc(1.9vh*var(--fit)) 0;display:flex;flex-direction:column;gap:calc(1vh*var(--fit))}
 .cnNext .cn-ln{display:flex;align-items:center;justify-content:space-between;gap:1vw}
 .cnNext .cn-rm{font-size:calc(5vh*var(--fit))}.cnNext .cn-sj{font-size:calc(3.7vh*var(--fit))}.cnNext .cn-who{font-size:calc(2.6vh*var(--fit))}
@@ -767,12 +767,13 @@ body:not(.clean) #cnPr{display:none}
 .cnNext.many .cn-sj{grid-column:2;grid-row:1;font-size:calc(3.4vh*var(--fit));white-space:nowrap}.cnNext.many .cn-who{grid-column:1 / span 2;grid-row:2;font-size:calc(2.7vh*var(--fit))}
 .cn .cn-rm.cn-long{font-size:calc(3.9vh*var(--fit));letter-spacing:-.01em}.cnNext .cn-r{min-width:0}
 .cn-tx{display:flex;flex-direction:column;gap:calc(.7vh*var(--fit));min-width:0}.cnNow .cn-sj{white-space:nowrap}
-.cnThen{margin-top:auto;flex:none;border-top:.2vh solid #363B47;padding:1.6vh 0 .8vh;font-size:2.5vh;font-weight:600;color:#B9BECA}
+.cnThen{margin-top:auto;flex:none;border-top:.2vh solid #9C3A4C;padding:1.6vh 0 .8vh;font-size:2.5vh;font-weight:600;color:#F3CFD6}
 .cnThen div{display:flex;justify-content:space-between;gap:1vw;line-height:1.5}.cnThen div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnThen div span:last-child{white-space:nowrap}
 .cnThen div.t{color:#fff;font-weight:800}
 .cnBig{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
-.cnBig b{font:800 6vh/1.05 var(--display)}.cnBig span{font-size:3.2vh;line-height:1.3;font-weight:600;color:#565B66}
+.cnBig b{font:800 6vh/1.05 var(--display)}.cnBig span{font-size:3.2vh;line-height:1.3;font-weight:600;color:#75525A}
 .cnBrk{flex:none;background:#F6E3E6;color:#8B1023;border-radius:1.4vh;padding:1.1vh 1.2vw;margin-bottom:1.6vh;font-size:2.6vh;font-weight:700;display:flex;justify-content:space-between}
+.cnNext .cn-sec{background:#fff;color:var(--c)}
 </style>
 </head>
 <body>
